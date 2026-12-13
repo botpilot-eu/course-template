@@ -1,0 +1,288 @@
+# texte.yaml — die Beschriftungen der Bedienoberfläche (Knöpfe, Hinweise,
+# Tour, Einstellungen). Kopie des Vertrags platform/fixture/content/de/texte.yaml:
+# jeder Schlüssel hier wird von der Plattform verlangt, ein fehlender wirft
+# beim Laden. Werte dürfen geändert werden, Schlüssel nicht gelöscht.
+#
+# Fachlich anzupassen sind vor allem:
+#   titel        der Name des Kurses im Browser-Tab und in der Kopfzeile
+#   merk-kicker  die Überschriften der fünf Merkkasten-Arten (merk: art:)
+#   lizenz-*     die Lizenz, unter der der Kurs steht
+#   copy-*       Name und Webadresse im Copyright-Vermerk der Fußzeile
+
+auftrag: Auftrag
+auftrag-frei: · frei
+brett-fach-aria: '{fach} — Karte hier einsortieren'
+brett-fertig: Alle Karten sortiert — {richtig} von {n} richtig.
+brett-gehoert: 'Gehört ins Fach:'
+brett-mischen: Neu mischen
+brett-mischen-aria: Neu mischen — alle Karten zurücksetzen
+brett-naechste: Nächste Runde →
+brett-naechste-aria: Nächste Runde
+brett-punkte: '{gesetzt} von {n} zugeordnet · {richtig} richtig'
+brett-richtig: Richtig
+brett-runde: Runde {nr} von {n}
+brett-zwischenstand: '{richtig} von {gesetzt} in dieser Runde richtig.'
+buch-oeffnen-aria: '{titel} öffnen'
+buch-zurueck: Zurück
+buch-zurueck-aria: Zurück — Buch schließen
+chat-denkt: …
+chat-erklaeren: Erklären
+chat-erklaeren-nachricht: Erkläre mir das genauer.
+chat-export: Verlauf exportieren
+chat-fehler: 'Fehler: {meldung}'
+chat-fehler-unbekannt: Unerwarteter Fehler.
+chat-kennwort-aufforderung: 'Gib das Kennwort für diesen Kurs ein:'
+chat-kennwort-platzhalter: z. B. HERBST
+chat-kennwort-pruefen: Wird geprüft …
+chat-kennwort-senden: Aktivieren
+chat-kennwort-ungueltig: Ungültiges Kennwort. Bitte überprüfe die Eingabe.
+chat-key-abgelaufen: 'Der Zugang ist abgelaufen oder ungültig. Bitte gib das Kurskennwort erneut ein:'
+chat-leer: Frag etwas zu dem, was du gerade siehst.
+chat-neu: Neuer Chat
+chat-oeffnen: Chat öffnen
+chat-platzhalter: Frag etwas zur aktuellen Stelle …
+chat-selektion-loeschen: clear
+chat-senden: Senden
+chat-titel: Chat
+chat-was-tun: Was tun?
+chat-was-tun-nachricht: Was soll ich tun?
+copy-name: Marco Schmickler
+copy-url: https://www.botpilot.eu
+einstellungen-chat-abrufen: Schlüssel laden
+einstellungen-chat-intro: Rückfragen an ein Sprachmodell, direkt zur aktuellen Station. Entweder über
+  das Kurskennwort oder mit eigenem API-Schlüssel.
+einstellungen-chat-kennwort: Kurskennwort
+einstellungen-chat-key: API-Schlüssel
+einstellungen-chat-key-gesetzt: Schlüssel hinterlegt (geschützt)
+einstellungen-chat-loeschen: Zugangsdaten entfernen
+einstellungen-chat-modell: Modell
+einstellungen-chat-modell-laden: Modelle werden geladen …
+einstellungen-chat-modell-test: Test
+einstellungen-chat-titel: Chat
+einstellungen-chat-url: API-Adresse (optional)
+einstellungen-chat-url-platzhalter: https://api.openai.com/v1
+datenspende-herunterladen: Daten herunterladen
+datenspende-herunterladen-aria: Daten herunterladen — als JSON-Datei speichern
+datenspende-herunterladen-laeuft: Wird vorbereitet …
+datenspende-importieren: Importieren
+datenspende-importieren-aria: Aufzeichnung aus JSON-Datei importieren
+datenspende-importieren-erfolg: Import erfolgreich ✓
+datenspende-importieren-fehler: Ungültige Datei
+datenspende-loeschen: Aufgezeichnete Daten löschen
+datenspende-loeschen-aria: Aufgezeichnete Daten löschen — kann nicht rückgängig gemacht werden
+datenspende-loeschen-fertig: Gelöscht ✓
+datenspende-loeschen-laeuft: Wird gelöscht …
+datenspende-neue-sitzung: Neue Sitzung
+datenspende-sitzung-aktiv: Aktiv
+datenspende-sitzung-aktivieren: Aktivieren
+datenspende-sitzung-besuche: '{n}×'
+datenspende-sitzung-ereignisse: '{n} aufgezeichnete Ereignisse'
+datenspende-sitzung-leer: Noch keine Ereignisse aufgezeichnet.
+datenspende-sitzung-stolperstellen: '{n} mögliche Stolperstellen erkannt.'
+datenspende-sitzungen-titel: Sitzungsverwaltung
+datenspende-ansehen: Aufgezeichnete Ereignisse ansehen
+datenspende-einladung-nie: Nicht mehr fragen
+datenspende-einladung-spaeter: Später
+datenspende-einladung-text: Hilf, diese Übung zu verbessern — sende deine Klickspur an uns.
+datenspende-motto: „Hilf, diese Übung zu verbessern. Sende deine Klickspur an uns.“
+datenspende-name-platzhalter: Anhang nach dem Zeitstempel
+datenspende-oeffnen-an: Datenspende öffnen — Aufzeichnung läuft
+datenspende-oeffnen-aus: Datenspende öffnen — Aufzeichnung pausiert
+datenspende-senden: Anonym senden
+datenspende-senden-erfolg: Gesendet ✓
+datenspende-senden-fehler: Senden fehlgeschlagen
+datenspende-senden-laeuft: Wird gesendet …
+datenspende-slug-aendern: Ändern
+datenspende-slug-titel: Benutzer-Kürzel
+datenspende-springen: Springen
+datenspende-titel: Datenspende
+datenspende-umbenennen: Sitzung umbenennen
+einstellungen-sprache-intro: Sprache der Übungen. Die aktuelle Seite bleibt erhalten.
+einstellungen-sprache-titel: Sprache
+einstellungen-thema-intro: Helle oder dunkle Darstellung. Gilt sofort und für alle Übungen dieser App.
+einstellungen-thema-titel: Darstellung
+einstellungen-titel: Einstellungen
+datenspende-verfolgung-intro: Klicks werden lokal in diesem Browser gespeichert, um dir später Rückmeldung
+  zu geben. Gesendet wird nichts von selbst — nur wenn du im Datenspende-Fenster ausdrücklich auf
+  „Senden“ klickst.
+datenspende-verfolgung-schalter: Aufzeichnung aktiv
+datenspende-verfolgung-titel: Aufzeichnung
+feedback-akzeptieren: Feedback akzeptieren
+feedback-exportieren: Export
+feedback-gesendet: Gesendet ✓
+feedback-loeschen: Löschen
+feedback-naechstes: Nächstes Feedback
+feedback-platzhalter: Was möchtest du anmerken?
+feedback-senden: Senden
+feedback-titel: Feedback
+feedback-vorheriges: Vorheriges Feedback
+feedback-ziel: 'Ziel: {label}'
+feedback-ziel-leer: Klick auf das Element, zu dem du etwas sagen willst
+geplant-hinweis: Diese Station ist noch nicht auf die neue Plattform portiert.
+glossar-aria: 'Erklärung: {begriff}'
+gruendlich: Gründlich
+hilfe-chat-text: Über dieses Symbol öffnest du ein Gespräch, das Rückfragen direkt zur aktuellen Station
+  beantwortet. Dafür brauchst du einen eigenen, OpenAI-kompatiblen API-Schlüssel, den du in den
+  Einstellungen hinterlegst — er bleibt im Klartext in diesem Browser gespeichert, also kein Ort für
+  einen produktiven Schlüssel. Ohne Schlüssel bleibt das Symbol unsichtbar.
+hilfe-chat-titel: Die Chat-Funktion
+hilfe-datenspende-text: Über dieses Symbol öffnest du die Datenspende — eine Übersicht deiner
+  aufgezeichneten Klicks, mit der Möglichkeit, die Aufzeichnung zu pausieren, Sitzungen zu verwalten
+  und deine Daten herunterzuladen oder freiwillig an uns zu senden. Ein kleiner Punkt am Symbol zeigt,
+  dass gerade aufgezeichnet wird.
+hilfe-datenspende-titel: Die Datenspende
+hilfe-feedback-text: Über dieses Symbol öffnest du ein frei verschiebbares Notizfenster. Ist der
+  Feedback-Modus aktiv, klickst du auf ein beliebiges Element der Seite und schreibst dazu, was dir
+  auffällt. Die Notiz landet zusammen mit dem angeklickten Element lokal in diesem Browser; du kannst
+  sie jederzeit exportieren oder über die Datenspende freiwillig mitschicken.
+hilfe-feedback-titel: Die Feedback-Funktion
+hilfe-nicht-mehr-zeigen: Nicht mehr automatisch zeigen
+hilfe-oeffnen: Hilfe öffnen
+hilfe-titel: Hilfe
+hilfe-tour-starten: Tour starten
+hilfe-vertonung-text: Über das Mikrofon-Symbol nimmst du eine vertonte Szene auf — deine Stimme und
+  deine Zeigerbewegungen zusammen, zum späteren Abspielen. Gedacht für Lehrende, die eine Erklärung
+  aufzeichnen wollen, nicht für den laufenden Unterricht.
+hilfe-vertonung-titel: Die Vertonung
+hintergruende-lesen: Die Hintergründe lesen
+hintergruende-lesen-aria: Die Hintergründe lesen (öffnet ein Fenster)
+kapitel-aria: 'Kapitel {nr}: {titel}'
+kapitel-zurueck: ← Zurück zu den Stationen
+kapitel-zurueck-aria: Zurück zu den Stationen
+kette-keine-vorherige: Keine vorherige Übung
+kette-naechste: 'Nächste Übung: {titel}'
+kette-vorherige: 'Vorherige Übung: {titel}'
+lizenz-name: CC BY-SA 4.0
+lizenz-titel: Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0
+lizenz-url: https://creativecommons.org/licenses/by-sa/4.0/
+merk-kicker:
+  besser: Ausblick · das entwickelt sich weiter
+  gestalt: Gestaltungssache · jemand entscheidet
+  grund: Grundlage · darauf baut alles auf
+  kern: Der Kern der Sache
+  umgang: Praxis · so gehst du damit um
+reiter-station-aria: 'Station {nr}: {name}{zusatz}'
+reiter-station-erledigt: ' (erledigt)'
+reiter-station-gesperrt: ' (gesperrt)'
+schliessen: Schließen
+schnellweg: Schnellweg
+sortierbrett: 🗂️ Sortierbrett
+thema-dunkel: Dunkel
+thema-hell: Hell
+titel: Beispielkurs der Übungsplattform
+ton-abspielen-aria: Abspielen
+ton-alles-abspielen: Alles abspielen
+ton-leer: Kein Ton ausgewählt
+ton-pause-aria: Pause
+ton-symbol-aria: '{titel} abspielen'
+tour-aufgaben-text: Eine Station stellt bis zu drei Aufträge. Sind alle erfüllt, gilt die Station als
+  erledigt, und die nächste wird anklickbar. Stationen ohne Aufträge — etwa ein freies Labor — gelten
+  sofort als erledigt.
+tour-aufgaben-titel: Die drei Aufgaben und das Freischalten
+tour-bausteine-text: Manche Übungen zeigen hier einen Knopf „Was steckt dahinter?“ mit Hintergrundwissen.
+  Kapitelüberblicke, das Sortierbrett und ein freies Labor tauchen — wo vorhanden — als eigene Reiter
+  auf.
+tour-bausteine-titel: Weitere Bausteine
+tour-chat-text: Über dieses Symbol öffnest du einen Chat, der Rückfragen zur aktuellen Station beantwortet
+  — sofern in den Einstellungen ein eigener API-Schlüssel hinterlegt ist.
+tour-chat-titel: Die Chat-Funktion
+tour-datenspende-text: Über dieses Symbol öffnest du die Datenspende — Aufzeichnung pausieren, Sitzungen
+  verwalten, Daten herunterladen oder senden. Ein Punkt am Symbol zeigt, dass gerade aufgezeichnet wird.
+tour-datenspende-titel: Datenspende
+tour-farben-text: Gold markiert, wo du etwas tun kannst — so wie hier die aktive Auswahl. Grün steht für
+  richtig, Rot für falsch; ein grauer Hinweiskasten beschreibt nur, ohne zu bewerten.
+tour-farben-titel: Farbbedeutung
+tour-feedback-text: 'Über dieses Symbol öffnest du ein Notizfenster: Klick auf ein Element der Seite und
+  schreib dazu, was dir auffällt. Alles bleibt lokal in diesem Browser.'
+tour-feedback-titel: Die Feedback-Funktion
+tour-fertig: Fertig
+tour-fortschritt-text: Erledigte Stationen bekommen hier ein Häkchen (✓), gesperrte ein Schloss (🔒). Dein
+  Fortschritt wird lokal in diesem Browser gespeichert.
+tour-fortschritt-titel: Fortschritt abhaken
+tour-schnellweg-text: 'Wer schon Vorwissen hat, schaltet hier auf den Schnellweg um: Alle Stationen sind
+  sofort offen, du wählst die Reihenfolge. Optionale Stationen erscheinen blass.'
+tour-schnellweg-titel: Der Schnellweg
+tour-schritt-zaehler: '{n} von {m}'
+tour-tabs-text: Jede Übung ist in Stationen gegliedert, die hier als Reiter erscheinen. Ein Klick auf
+  einen freien Reiter öffnet die Station; gesperrte (🔒) lassen sich erst nach ihren Vorgängern öffnen.
+  Jede Station hat eine eigene Adresse — du kannst sie als Lesezeichen speichern oder teilen.
+tour-tabs-titel: Tabs und Navigation
+tour-titel: Tour
+tour-uebungen-text: Oben siehst du den Titel der aktuellen Übung. Über die Pfeile ← → wechselst du zur
+  vorherigen oder nächsten Übung der Kette; „zurück zum Kurs“ führt zur Startseite.
+tour-uebungen-titel: Übungen
+tour-weiter: Weiter
+tour-zurueck: Zurück
+uebung-unbekannt: Diese Übung gibt es nicht.
+vertonung-abbrechen: Abbrechen
+vertonung-alles-exportieren: Alles exportieren
+vertonung-aufnehmen: Aufnehmen
+vertonung-bild-ausblenden: Ausblenden — Zeiten löschen
+vertonung-bild-duplizieren: Duplizieren — noch einmal einblenden
+vertonung-countdown-los: Los!
+vertonung-ereignis-loeschen: Ereignis löschen
+vertonung-ereignis-verloren: Ziel nicht gefunden
+vertonung-ereignis-wert: Wert
+vertonung-ereignis-zeit: Zeitpunkt in Sekunden
+vertonung-ereignisse-leer: Diese Szene hat keine Ereignisse.
+vertonung-ereignisse-titel: Ereignisse
+vertonung-fenster-anders: Aufgenommen bei {breite}×{hoehe} — der Zeiger wird umgerechnet.
+vertonung-fortsetzen: Fortsetzen
+vertonung-import-erfolg: '{n} Szenen importiert'
+vertonung-import-fehler: 'Import fehlgeschlagen: {grund}'
+vertonung-importieren: Importieren
+vertonung-laeuft: Aufnahme läuft
+vertonung-medien-bis: bis
+vertonung-medien-hinzufuegen: Bild hochladen
+vertonung-medien-leer: Keine Einblendung.
+vertonung-medien-loeschen: Einblendung löschen
+vertonung-medien-startzeit: Startzeit (Sekunden)
+vertonung-medien-stopzeit: Endzeit (Sekunden)
+vertonung-medien-titel: Einblendungen
+vertonung-medien-von: ab
+vertonung-mikrofon-fehler: 'Kein Mikrofon: {grund}'
+vertonung-pause: Pause
+vertonung-pegel: Aussteuerung
+vertonung-projekt-loeschen: Projekt löschen
+vertonung-projekt-loeschen-endgueltig: Endgültig löschen
+vertonung-projekt-loeschen-exportieren: Vorher exportieren
+vertonung-projekt-loeschen-hinweis: Möchtest du das Projekt „{name}“ mit allen {n} Szenen wirklich endgültig
+  löschen?
+vertonung-projekt-loeschen-ja: Ja, löschen
+vertonung-projekt-loeschen-titel: Projekt „{name}“ löschen?
+vertonung-projekt-loeschen-warnung: Das kann nicht rückgängig gemacht werden.
+vertonung-projekt-name: Projektname
+vertonung-projekt-neu: Neues Projekt anlegen
+vertonung-projekt-neu-bestaetigen: Ja, neues Projekt anlegen
+vertonung-projekt-neu-hinweis: Möchtest du ein neues, leeres Projekt anlegen?
+vertonung-projekt-neu-titel: Neues Projekt anlegen?
+vertonung-projekt-standard-n: Projekt {n}
+vertonung-projekt-vor: Nächstes Projekt
+vertonung-projekt-zurueck: Vorheriges Projekt
+vertonung-sekunden: '{s} s'
+vertonung-stopp: Stopp
+vertonung-szene-abspielen: Abspielen
+vertonung-szene-anhalten: Anhalten
+vertonung-szene-exportieren: Szene exportieren
+vertonung-szene-hoch: Nach oben
+vertonung-szene-loeschen: Szene löschen
+vertonung-szene-name: Name der Szene
+vertonung-szene-runter: Nach unten
+vertonung-szene-standard: Szene {n}
+vertonung-szene-verschieben: In anderes Projekt verschieben
+vertonung-szenen-leer: Noch keine Szene. Auf „Aufnehmen“ drücken und losreden.
+vertonung-szenen-titel: Szenen
+vertonung-tasten-hinweis: 'Leertaste: Pause · B: Bild ein/aus'
+vertonung-titel: Vertonung
+vertonung-verschieben-intro: In welches Projekt soll „{name}“ verschoben werden?
+vertonung-verschieben-keine-anderen: Keine weiteren Projekte vorhanden.
+vertonung-verschieben-titel: Szene verschieben
+vertonung-wahl-neu: Neue Szene aufnehmen
+vertonung-wahl-titel: Aufnahme starten
+vertonung-wahl-ton-ueberschreiben: Ton der bestehenden Szene überschreiben
+vertonung-zeitleiste: Zeit in der Szene
+wegtext-gruendlich: Station für Station freischalten.
+wegtext-schnellweg: Alles freigeschaltet — du wählst die Reihenfolge.
+wegwahl-aria: Übungsweg wählen
+zahl-locale: de-DE
+zurueck-zum-kurs: ← zurück zum Kurs

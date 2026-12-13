@@ -1,0 +1,216 @@
+{
+  "spur": 1,
+  "app": "uebung-vorlage",
+  "checksum": "c7411a0b",
+  "storage": {
+    "db": "spur-uebung-vorlage",
+    "maxEvents": 4000
+  },
+  "collect": {
+    "clicks": true,
+    "inputs": true,
+    "errors": true,
+    "unknown": false,
+    "device": false,
+    "labels": true
+  },
+  "limits": {
+    "depth": 12,
+    "textLength": 60,
+    "batch": 20,
+    "batchMs": 500,
+    "debounceMs": 25,
+    "probeMs": 2000,
+    "errorKinds": 20
+  },
+  "context": [
+    {
+      "name": "exercise",
+      "selector": "[data-uebung]",
+      "source": "attr",
+      "attr": "data-uebung",
+      "section": false
+    },
+    {
+      "name": "station",
+      "selector": ".reiter [data-spur-nr][data-an=\"ja\"] .zi",
+      "source": "text",
+      "section": false
+    },
+    {
+      "name": "section",
+      "selector": ".band h2",
+      "source": "text",
+      "section": true
+    },
+    {
+      "name": "done",
+      "selector": ".auftrag .liste li[data-ok=\"ja\"]",
+      "source": "count",
+      "section": false
+    },
+    {
+      "name": "path",
+      "selector": ".wegwahl button[data-an=\"ja\"]",
+      "source": "text",
+      "section": false
+    }
+  ],
+  "events": [
+    {
+      "id": "next",
+      "description": "The big continue button ending a station",
+      "selector": "button.knopf.stark.gross",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "tab",
+      "description": "Jump to another station via the tab bar",
+      "selector": ".reiter [data-spur-nr]",
+      "text": false,
+      "data": {},
+      "attrs": {
+        "nr": "data-spur-nr",
+        "active": "data-an"
+      }
+    },
+    {
+      "id": "path",
+      "description": "Switching between thorough and fast path",
+      "selector": ".wegwahl button",
+      "text": false,
+      "data": {},
+      "attrs": {
+        "on": "data-an"
+      }
+    },
+    {
+      "id": "shortcut",
+      "description": "Jump button in the header (Direkteinstieg)",
+      "selector": ".kopf .direkt .reihe button.knopf",
+      "text": true,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "detour",
+      "description": "The optional deeper path was taken (Abzweig)",
+      "selector": ".abzweig button.knopf",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "self-check",
+      "description": "A task was ticked by hand",
+      "selector": ".auftrag .liste li[data-selbst=\"ja\"]",
+      "text": false,
+      "data": {},
+      "attrs": {
+        "ok": "data-ok"
+      }
+    },
+    {
+      "id": "footer",
+      "description": "Footer shortcut to the book",
+      "selector": ".fuss button.knopf",
+      "text": false,
+      "data": {},
+      "attrs": {
+        "target": "data-spur-target"
+      }
+    },
+    {
+      "id": "book-close",
+      "description": "Book closed via its button",
+      "selector": ".buch .zu button.knopf",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "book-read",
+      "description": "Click inside the open book",
+      "selector": ".buch",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "card-sort",
+      "description": "A statement was filed into a compartment",
+      "selector": ".karte .kwahl button",
+      "text": true,
+      "data": {},
+      "attrs": {
+        "ok": "data-ok"
+      }
+    },
+    {
+      "id": "board",
+      "description": "Other click on the sorting board",
+      "selector": ".brett",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "audio-icon",
+      "description": "A speaker icon at a ton: spot was clicked — plays that track from the start",
+      "selector": ".ton-icon",
+      "text": true,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "audio-leiste",
+      "description": "Play/pause on the one station-level audio player",
+      "selector": ".ton-leiste-knopf",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "audio-alles",
+      "description": "\"Play all\" toggled on the station-level audio player",
+      "selector": ".ton-leiste-alles input",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "counter",
+      "description": "The example counter block (beispiel/zaehler) was clicked",
+      "selector": ".zaehler button",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "feedback",
+      "description": "Free-text note from feedback mode, attached to the last clicked element",
+      "name": "feedback",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "named",
+      "description": "Anything in custom/ carrying its own data-spur",
+      "pattern": ".",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    },
+    {
+      "id": "button",
+      "description": "Other button in the work area (catch-all)",
+      "selector": ".sp button, .sp input",
+      "text": false,
+      "data": {},
+      "attrs": {}
+    }
+  ]
+}

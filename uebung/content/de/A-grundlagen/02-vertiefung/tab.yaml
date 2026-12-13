@@ -1,0 +1,31 @@
+# Station 2 · Vertiefung — eine optionale Station (opt: ja). Im Schnellweg
+# erscheint ihr Reiter blass: Lernende dürfen sie überspringen.
+
+name: "Vertiefung"
+opt: ja
+
+band:
+  ueberschrift: "Längere Texte gehören in eine eigene Datei."
+  einleitung: einleitung.md
+
+auftraege:
+  - { text: "Den Text lesen", selbst: ja }
+
+werk:
+  voll:
+    # md: darf statt Text auch einen Dateinamen nennen (relativ zu dieser
+    # Station). So bleibt die tab.yaml kurz.
+    - md: text.md
+    # merk: art bestimmt Farbe und Überschrift (siehe texte.yaml,
+    # merk-kicker): kern, grund, umgang, besser, gestalt.
+    # titel: ersetzt die Standardüberschrift.
+    - merk:
+        art: umgang
+        titel: "Tipp"
+        text: "Lange Texte in eine .md-Datei, kurze direkt in die tab.yaml."
+      wenn: erledigt
+    # weiter: mit ziel: springt woandershin als zur nächsten Station.
+    - weiter:
+        text: "Zum Sortierbrett"
+        ziel: sortierbrett
+      wenn: erledigt

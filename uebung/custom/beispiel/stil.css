@@ -1,0 +1,13 @@
+/*
+ * Stile des Bausteins beispiel/zaehler. Farben und Schriften kommen aus den
+ * Variablen der Plattform (platform/src/styles/tokens.css), damit der
+ * Baustein im hellen und im dunklen Thema passt.
+ */
+.zaehler {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  background: var(--karte); border: 1px solid var(--kante); border-radius: 8px;
+  padding: 16px;
+}
+.zaehler-stand { font-family: var(--mono); font-size: 18px; color: var(--weich) }
+.zaehler-geschafft { flex-basis: 100%; color: var(--gut-text) }
+.zaehler-geschafft p { margin: 0 }

@@ -1,0 +1,39 @@
+# Sortierbrett der Übung A: Aussagen (karten) in Fächer (faecher) sortieren.
+# a: nennt die id des richtigen Fachs, e: die Erklärung nach der Antwort.
+# bsp: (optional) zeigt nach der Antwort ein vages (✗) und ein genaues (✓) Beispiel.
+# Eigene Fach-Ids brauchen eine Farbe in src/styles/fach.css; die
+# eingebauten Ids grund, umgang, besser, gestalt haben schon eine.
+runde: 2            # optional: so viele Karten auf einmal; ohne Angabe alle
+
+intro: >-
+  Vier Aussagen über diese Vorlage, bei jedem Öffnen neu gemischt. Was regelt
+  die Plattform, und was schreibst du selbst in die Inhaltsdateien?
+
+faecher:
+  - id: rahmen
+    titel: "Die Plattform"
+    text: "Regelt Bedienung, Freischalten und Speichern — dafür musst du nichts tun."
+  - id: inhalt
+    titel: "Deine Inhalte"
+    text: "Steht in den Dateien unter content/de/ und gehört dir."
+
+karten:
+  - t: "Eine Station wird frei, sobald die vorige erledigt ist."
+    a: rahmen
+    e: >-
+      Das Freischalten übernimmt die Plattform. Du legst nur die Aufträge
+      fest, die eine Station erledigt machen.
+  - t: "Der Fortschritt bleibt nach einem Neuladen erhalten."
+    a: rahmen
+    e: >-
+      Die Plattform speichert ihn im Browser. Dafür braucht es keinen
+      Server.
+  - t: "Die Überschrift einer Station."
+    a: inhalt
+    e: "Sie steht in der tab.yaml der Station unter band: ueberschrift:."
+  - t: "Die Fächer dieses Sortierbretts."
+    a: inhalt
+    e: "Sie stehen in karten.yaml unter faecher:."
+    bsp:
+      vage: "„Irgendwo in den Einstellungen.“"
+      genau: "„In content/de/A-grundlagen/karten.yaml unter faecher:.“"

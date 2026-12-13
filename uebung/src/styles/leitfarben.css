@@ -1,0 +1,16 @@
+/*
+ * Leitfarben der Übungen. In uebung.yaml steht `leitfarbe: <name>`; die
+ * Plattform setzt data-leit="<name>" und liest --leit daraus.
+ *
+ * Jede Leitfarbe braucht zwei Werte: einen für das dunkle Thema (Basiswert,
+ * gilt auch, solange kein data-thema gesetzt ist) und einen kräftigeren für
+ * das helle Thema. Kein Rot, kein Grün (für richtig/falsch reserviert), kein
+ * Gelb (--licht ist die Bedienfarbe).
+ *
+ * Neue Übung = neue Zeile in beiden Blöcken.
+ */
+[data-leit='grundlagen'] { --leit: #A98CF5; }   /* A · Grundlagen */
+[data-leit='anwenden']   { --leit: #4FC8E8; }   /* B · Anwenden */
+
+:root[data-thema='hell'] [data-leit='grundlagen'] { --leit: #5E3EA8; }
+:root[data-thema='hell'] [data-leit='anwenden']   { --leit: #2A6FA8; }

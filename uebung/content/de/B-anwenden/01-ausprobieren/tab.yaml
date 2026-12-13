@@ -1,0 +1,37 @@
+# Station 1 · Ausprobieren — zweispaltig (werk: links + rechts) mit einem
+# eigenen Baustein. Ein eigener Baustein ist ein Stück Programmcode unter
+# custom/B-anwenden/ (siehe README.md, „Eigener Baustein").
+
+name: "Ausprobieren"
+opt: nein
+
+band:
+  ueberschrift: "Ein Baustein, der den Auftrag selbst abhakt."
+  einleitung: einleitung.md
+
+auftraege:
+  # signal: der Baustein meldet „gezaehlt", sobald das Ziel erreicht ist —
+  # dann setzt die Plattform das Häkchen von selbst.
+  - { text: "Dreimal auf den Zähler klicken", signal: gezaehlt }
+
+werk:
+  links:
+    # custom: Name eines registrierten Bausteins; params: seine Einstellungen.
+    # { datei: …, wert: … } setzt den Inhalt einer Datei (oder einen
+    # Schlüssel daraus) an diese Stelle — hier aus daten.yaml.
+    - custom: beispiel/zaehler
+      params:
+        beschriftung: "Klick mich"
+        ziel: 3
+        geschafft: { datei: daten.yaml, wert: geschafft }
+  rechts:
+    - md: >-
+        Links steht ein **eigener Baustein**. Er zählt die Klicks und meldet
+        nach dem dritten das Signal `gezaehlt` — der Auftrag oben hakt sich
+        dann von selbst ab.
+    - merk:
+        art: grund
+        text: "Aufträge mit signal: hakt ein Baustein ab, Aufträge mit selbst: ja die Lernenden."
+      wenn: erledigt
+    - weiter: "Weiter zum Abschluss"
+      wenn: erledigt

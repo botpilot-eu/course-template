@@ -1,0 +1,25 @@
+# Übung B · Anwenden
+# Zeigt Kapitel, zweispaltige Stationen, einen eigenen Baustein (custom:)
+# mit Auto-Häkchen und eine Station ohne Aufträge. Kein Buch, kein
+# Sortierbrett — beides ist optional.
+
+id: B
+slug: anwenden
+typzeile: "Beispielkurs · Teil 2 von 2"
+titel: "Anwenden"
+untertitel: >-
+  Zwei Spalten, ein interaktiver Baustein, der Aufträge selbst abhakt, und
+  ein Kapitel, das Stationen zu einer Gruppe zusammenfasst.
+leitfarbe: anwenden
+
+# Optional: Kapitel gruppieren Stationen zu einer eigenen Reiter-Reihe mit
+# einer Kapitelseite (text: eine Markdown-Datei in diesem Verzeichnis).
+# nr: nur Buchstaben, Ziffern, Bindestrich (z. B. I, II, 1, 2).
+# Regeln: Stationen eines Kapitels stehen zusammen; Stationen ohne Kapitel
+# nur am Ende; die Kapitel stehen in derselben Reihenfolge wie ihre Stationen.
+kapitel:
+  - { nr: I, titel: "Ausprobieren und festhalten", text: kapitel-1.md }
+
+stationen:
+  - { nr: 1, dir: 01-ausprobieren, kapitel: I }
+  - { nr: 2, dir: 02-abschluss, kapitel: I }

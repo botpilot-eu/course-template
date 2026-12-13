@@ -1,0 +1,43 @@
+# Die Startseite des Kurses: Kopf (marke, titel, leads) und die Kette der
+# Übungen. Jeder Ketten-Eintrag zeigt entweder auf eine Übung dieses Kurses
+# (uebung: <id aus uebung.yaml>) oder auf eine externe Adresse (link:).
+# Die Reihenfolge hier ist die Reihenfolge auf der Startseite und die der
+# Pfeile ← → zwischen den Übungen.
+
+marke: "Übungsplattform · Vorlage"
+titel: "Beispielkurs der Übungsplattform"
+leads:
+  - >-
+    Dieser Kurs ist eine Vorlage. Jede Station zeigt einen Baustein der
+    Plattform und sagt dir, wie er in den Dateien unter content/de/ aussieht.
+  - >-
+    Zwei Übungen mit je zwei Stationen — ersetze die Texte durch deine
+    eigenen, und der Kurs ist deiner.
+
+# Optional: ein Link oben links zurück zu einer übergeordneten Seite.
+zurueck:
+  text: "zur Kursübersicht"
+  link: "https://example.org"
+
+kette:
+  - nr: "1"
+    titel: "Grundlagen"
+    teil: "Teil 1 von 3"
+    uebung: A
+    text: >-
+      Text, Bild, Ton, Merkkasten, Umweg und Weiter-Knopf — dazu ein Buch und
+      ein Sortierbrett.
+  - nr: "2"
+    titel: "Anwenden"
+    teil: "Teil 2 von 3"
+    uebung: B
+    text: >-
+      Zweispaltige Stationen, ein eigener interaktiver Baustein mit
+      Auto-Häkchen und ein Kapitel.
+  - nr: "3"
+    titel: "Weiterführendes"
+    teil: "Teil 3 von 3"
+    link: "https://example.org"
+    text: >-
+      Ein Ketten-Eintrag kann statt auf eine Übung auch auf eine externe
+      Seite zeigen.

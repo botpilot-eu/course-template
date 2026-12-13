@@ -1,0 +1,7 @@
+node_modules/
+dist/
+
+# spur/build/cli.mjs output (this app uses the Vite plugin's virtual module
+# instead) and its transient esbuild scratch file.
+spur.catalog.json
+spur/build/.spur-compile-*.mjs

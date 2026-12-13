@@ -1,0 +1,60 @@
+# Station 1 · Einstieg — zeigt die Bausteine einer einspaltigen Station.
+#
+# Aufbau jeder tab.yaml:
+#   name        Beschriftung des Reiters
+#   opt         ja = optionale Station (im Schnellweg blass), sonst nein
+#   band        Überschrift + Einleitung (Markdown-Datei) über dem Arbeitsbereich
+#   auftraege   0–3 Aufgaben; jede ist entweder "selbst: ja" (Lernende haken
+#               selbst ab) oder "signal: <name>" (ein Baustein hakt ab)
+#   werk        der Arbeitsbereich: entweder voll (eine Spalte) oder
+#               links + rechts (zwei Spalten), nie beides
+
+name: "Einstieg"
+opt: nein
+
+band:
+  ueberschrift: "Die Bausteine, aus denen jede Station besteht."
+  einleitung: einleitung.md
+
+auftraege:
+  - { text: "Die Tonspur anhören", selbst: ja }
+  - { text: "Den Text bis zum Ende lesen", selbst: ja }
+
+werk:
+  voll:
+    # md: Text in Markdown — **fett**, *kursiv*, Listen, Links, Tabellen.
+    - md: |
+        Das hier ist ein **Textbaustein** (`md:`). Er versteht Markdown:
+
+        - Aufzählungen wie diese,
+        - **Fettdruck** und *Kursivschrift*,
+        - [Links](https://example.org).
+
+        Begriffe aus dem Glossar bekommen ein Dreieck mit Erklärung, wenn
+        sie fett oder kursiv gesetzt sind — etwa **Station** oder *Auftrag*.
+    # bild: quelle ist ein Pfad unter public/, alt beschreibt das Bild
+    # für Screenreader (Pflicht), bu ist eine optionale Bildunterschrift.
+    - bild:
+        quelle: medien/beispiel.svg
+        alt: "Platzhalterbild mit dem Schriftzug Beispielbild"
+        bu: "Eine Bildunterschrift (bu:) ist optional."
+    # ton: eine Audiodatei unter public/. Die Station bekommt oben einen
+    # Player; hier im Text steht nur ein Lautsprecher-Symbol.
+    - ton:
+        quelle: medien/beispiel.wav
+        titel: "Beispielton"
+        dauer: "0:01"
+    # abzweig: lädt zu einem Umweg ein — hier ins Buch.
+    - abzweig:
+        titel: "Lust auf Hintergrund?"
+        text: "Das Buch „Was steckt dahinter?“ erklärt, wie eine Übung aufgebaut ist."
+        knopf: "Buch öffnen"
+        ziel: buch
+    # wenn: erledigt — der Baustein erscheint erst, wenn alle Aufträge
+    # der Station erfüllt sind. Typisch für Merkkasten und Weiter-Knopf.
+    - merk:
+        art: kern
+        text: "Eine Station besteht aus Bausteinen. Was erst nach den Aufträgen erscheinen soll, bekommt wenn: erledigt."
+      wenn: erledigt
+    - weiter: "Weiter zur Vertiefung"
+      wenn: erledigt

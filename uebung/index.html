@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de" data-sprachen="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Beispielkurs der Übungsplattform</title>
+<script>
+/* Thema vor dem ersten Rendern setzen, sonst blitzt beim Laden kurz das
+ * jeweils andere Thema auf. Vorgabe dieser App: hell — siehe src/konfig.ts.
+ * Der Schlüssel ist <speicherPraefix>thema; beide Stellen gemeinsam ändern. */
+(function () {
+  try {
+    var thema = localStorage.getItem('uebung-thema');
+    document.documentElement.dataset.thema = (thema === 'hell' || thema === 'dunkel') ? thema : 'hell';
+  } catch (e) {
+    document.documentElement.dataset.thema = 'hell';
+  }
+})();
+</script>
+</head>
+<body>
+<div id="wurzel"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Station 2 · Abschluss — ohne Aufträge. Eine Station ohne Aufträge gilt
+# sofort als erledigt; alles mit wenn: erledigt ist gleich sichtbar.
+
+name: "Abschluss"
+opt: nein
+
+band:
+  ueberschrift: "Merkkästen fassen zusammen."
+  einleitung: einleitung.md
+
+werk:
+  voll:
+    - merk:
+        art: besser
+        text: "Ausblick: Diese Vorlage lässt sich um beliebig viele Übungen und Stationen erweitern."
+    - merk:
+        art: gestalt
+        text: "Gestaltungssache: Welche Bausteine eine Station braucht, entscheidest du."
+    # abzweig: mit ziel station-<nr> springt zu einer Station dieser Übung.
+    - abzweig:
+        titel: "Noch einmal?"
+        text: "Zurück zur ersten Station dieser Übung."
+        knopf: "Zur Station 1"
+        ziel: station-1
+    # weiter: in der letzten Station führt zur nächsten Übung der Kette
+    # bzw. — hier — mit ziel: zur Kapitelseite.
+    - weiter:
+        text: "Zur Kapitelseite"
+        ziel: kapitel-I

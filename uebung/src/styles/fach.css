@@ -1,0 +1,29 @@
+/*
+ * Fach-Farben der Sortierbretter (karten.yaml, faecher[].id).
+ *
+ * Die Plattform bringt vier Fach-Ids mit eigener Farbe mit: grund, umgang,
+ * besser, gestalt (siehe platform.css). Wer in karten.yaml andere Ids
+ * verwendet, ergänzt sie hier — drei Stellen je Id:
+ *
+ *   1. --<id> in :root (dunkles Thema) und in :root[data-thema='hell']
+ *   2. .fach[data-a="<id>"]   Rand und Überschrift des Fachs
+ *   3. .tag[data-a="<id>"]    Markierung der einsortierten Karte
+ *
+ * Der Variablenname muss exakt --<id> sein: Sortierbrett.tsx greift beim
+ * gedrückten Zuordnungsknopf direkt mit var(--<id>) darauf zu.
+ */
+:root {
+  --rahmen: #E8A33D;
+  --inhalt: #2BB8A8;
+}
+
+:root[data-thema='hell'] {
+  --rahmen: #B3752A;
+  --inhalt: #1E8578;
+}
+
+.fach[data-a="rahmen"] { border-color: var(--rahmen) } .fach[data-a="rahmen"] h4 { color: var(--rahmen) }
+.fach[data-a="inhalt"] { border-color: var(--inhalt) } .fach[data-a="inhalt"] h4 { color: var(--inhalt) }
+
+.tag[data-a="rahmen"] { background: color-mix(in srgb, var(--rahmen) 20%, transparent); color: var(--rahmen) }
+.tag[data-a="inhalt"] { background: color-mix(in srgb, var(--inhalt) 20%, transparent); color: var(--inhalt) }

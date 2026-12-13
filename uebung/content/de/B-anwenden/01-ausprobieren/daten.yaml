@@ -1,0 +1,4 @@
+# Daten für den Baustein beispiel/zaehler. Die tab.yaml holt sich daraus
+# den Schlüssel "geschafft" mit { datei: daten.yaml, wert: geschafft }.
+# Sinnvoll, wenn ein Baustein viele Daten braucht (Tabellen, Listen).
+geschafft: "Geschafft! Der Auftrag ist abgehakt."

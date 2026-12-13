@@ -1,0 +1,34 @@
+# Übung A · Grundlagen
+# Eine Übung = ein Verzeichnis <Buchstabe>-<slug>/ mit dieser Datei. Jede
+# Station ist ein Unterverzeichnis (01-…, 02-…) mit einer tab.yaml und muss
+# unten unter stationen: stehen — sonst bricht das Laden mit einer
+# Fehlermeldung ab.
+
+id: A                       # Kurzname, eindeutig im Kurs; steht in der Adresse (#/A/…)
+slug: grundlagen
+typzeile: "Beispielkurs · Teil 1 von 2"
+titel: "Grundlagen"
+untertitel: >-
+  Die Bausteine, aus denen jede Station besteht: Text, Bild, Ton,
+  Merkkasten, Umweg und Weiter-Knopf. Dazu das Buch „Was steckt dahinter?"
+  und ein Sortierbrett zum Wiederholen.
+leitfarbe: grundlagen       # Name aus src/styles/leitfarben.css
+buch: buch.md               # optional: das Buch-Overlay
+sortierbrett: karten.yaml   # optional: das Sortierbrett
+fusszeile: >-
+  Optionale Fußzeile der Übung — z. B. für Quellen oder einen Hinweis zur
+  Herkunft der Inhalte.
+
+# Optional: Beschriftung und Emoji des Buch-Knopfs im Kopf der Übung.
+# Ohne diesen Eintrag heißt der Knopf so wie in texte.yaml
+# (hintergruende-lesen). Ausgewertet wird nur der Eintrag mit ziel: buch.
+# Das Sortierbrett hat immer seinen eigenen Reiter neben den Stationen.
+direkteinstieg:
+  - { knopf: "Was steckt dahinter?", emoji: "📖", ziel: buch }
+
+stationen:
+  - { nr: 1, dir: 01-einstieg }
+  - { nr: 2, dir: 02-vertiefung }
+  # Eine geplante Station: erscheint als Reiter, ist aber noch nicht
+  # anklickbar. Sobald es ein Verzeichnis gibt, geplant: durch dir: ersetzen.
+  - { nr: 3, geplant: "Noch in Arbeit" }

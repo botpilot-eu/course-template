@@ -1,0 +1,110 @@
+# spur.yaml — what the Datenspende tool records. Validated at build time;
+# spur.meta.json next to it is regenerated on every dev/build run and shows
+# the result in plain text (commit it). Format: platform/module/spur/README.md.
+#
+# Selectors point at CSS classes of the platform frame (platform/src/rahmen/)
+# and of this app's own blocks (custom/). A custom block that should be
+# recorded under its own id gets an entry in the custom/* section below.
+spur: 1
+app: uebung-vorlage
+
+storage: { db: spur-uebung-vorlage, max_events: 4000 }
+collect: { clicks: yes, inputs: yes, errors: yes, unknown: no, device: no, labels: yes }
+
+context:
+  exercise: { selector: '[data-uebung]',                    attr: data-uebung }
+  station:  { selector: '.reiter [data-spur-nr][data-an="ja"] .zi', text: yes }
+  section:  { selector: '.band h2',                         text: yes, section: yes }
+  done:     { selector: '.auftrag .liste li[data-ok="ja"]', count: yes }
+  path:     { selector: '.wegwahl button[data-an="ja"]',    text: yes }
+
+events:
+  # --- frame (platform/src/rahmen/) --------------------------------------
+  - id: next
+    description: The big continue button ending a station
+    selector: 'button.knopf.stark.gross'
+
+  - id: tab
+    description: Jump to another station via the tab bar
+    selector: '.reiter [data-spur-nr]'
+    attrs: { nr: data-spur-nr, active: data-an }
+
+  - id: path
+    description: Switching between thorough and fast path
+    selector: '.wegwahl button'
+    attrs: { on: data-an }
+
+  - id: shortcut
+    description: Jump button in the header (Direkteinstieg)
+    selector: '.kopf .direkt .reihe button.knopf'
+    text: yes
+
+  - id: detour
+    description: The optional deeper path was taken (Abzweig)
+    selector: '.abzweig button.knopf'
+
+  - id: self-check
+    description: A task was ticked by hand
+    selector: '.auftrag .liste li[data-selbst="ja"]'
+    attrs: { ok: data-ok }
+
+  - id: footer
+    description: Footer shortcut to the book
+    selector: '.fuss button.knopf'
+    attrs: { target: data-spur-target }
+
+  # --- book overlay (inner before outer) ---------------------------------
+  - id: book-close
+    description: Book closed via its button
+    selector: '.buch .zu button.knopf'
+
+  - id: book-read
+    description: Click inside the open book
+    selector: '.buch'
+
+  # --- sorting board -------------------------------------------------------
+  - id: card-sort
+    description: A statement was filed into a compartment
+    selector: '.karte .kwahl button'
+    attrs: { ok: data-ok }
+    text: yes
+
+  - id: board
+    description: Other click on the sorting board
+    selector: '.brett'
+
+  # --- platform building blocks (bild:/ton:) --------------------------------
+  # Ein Ton für die ganze Station (rahmen/TonLeiste.tsx) — die einzelnen
+  # ton:-Stellen im Text sind nur noch Icons (bloecke/Ton.tsx).
+  - id: audio-icon
+    description: "A speaker icon at a ton: spot was clicked — plays that track from the start"
+    selector: '.ton-icon'
+    text: yes
+
+  - id: audio-leiste
+    description: Play/pause on the one station-level audio player
+    selector: '.ton-leiste-knopf'
+
+  - id: audio-alles
+    description: "\"Play all\" toggled on the station-level audio player"
+    selector: '.ton-leiste-alles input'
+
+  # --- exercise building blocks (custom/*) --------------------------------
+  - id: counter
+    description: The example counter block (beispiel/zaehler) was clicked
+    selector: '.zaehler button'
+
+  # --- feedback mode (module/feedback/FeedbackFenster.tsx) -----------------
+  # Catalogue-only: produced via spur.record(), never by a click. No
+  # selector, so the default name is "feedback".
+  - id: feedback
+    description: Free-text note from feedback mode, attached to the last clicked element
+
+  # --- named blocks + catch-all --------------------------------------------
+  - id: named
+    description: Anything in custom/ carrying its own data-spur
+    pattern: '.'
+
+  - id: button
+    description: Other button in the work area (catch-all)
+    selector: '.sp button, .sp input'
