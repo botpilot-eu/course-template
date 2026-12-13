@@ -21,7 +21,7 @@
   max-height: min(92vh, calc(100vh - 24px));
   display: flex; flex-direction: column; overflow: auto; scrollbar-width: thin;
   resize: both;
-  background: #231B33; border: 1px solid var(--kante); border-radius: 10px;
+  background: var(--fenster); border: 1px solid var(--kante); border-radius: 10px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
   color: var(--hell); padding: 0 12px 12px;
 }
@@ -30,7 +30,7 @@
   padding: 10px 4px 8px; margin: 0 -4px 8px;
   border-bottom: 1px solid var(--kante);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  position: sticky; top: 0; background: #231B33; z-index: 1;
+  position: sticky; top: 0; background: var(--fenster); z-index: 1;
 }
 .vertonung-werkzeuge { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 .vertonung-schliessen {
@@ -59,7 +59,7 @@
 .vertonung-ereignisse { max-height: 280px; overflow-y: auto; scrollbar-width: thin; }
 .vertonung-szenen li, .vertonung-medien li, .vertonung-ereignisse li {
   display: flex; align-items: center; gap: 6px;
-  background: #2B223F; border: 1px solid var(--kante); border-radius: 6px; padding: 4px 6px;
+  background: var(--feld); border: 1px solid var(--kante); border-radius: 6px; padding: 4px 6px;
 }
 .vertonung-szenen li[data-an="ja"] { border-color: var(--licht); }
 .vertonung-ereignisse li[data-verloren="ja"] { border-color: var(--warn); }
@@ -71,9 +71,10 @@
 .vertonung-wert { flex: 0 0 56px; font-family: var(--mono); font-size: 11.5px; }
 .vertonung-name:focus, .vertonung-wert:focus { outline: none; border-bottom-color: var(--licht); }
 .vertonung-fenster input[type="number"] {
-  width: 62px; flex: 0 0 auto; background: #231B33; border: 1px solid var(--kante); border-radius: 4px;
+  width: 62px; flex: 0 0 auto; background: var(--fenster); border: 1px solid var(--kante); border-radius: 4px;
   color: var(--hell); font-family: var(--mono); font-size: 11.5px; padding: 2px 4px;
 }
+.vertonung-fenster input::placeholder { color: var(--weich); opacity: 1; }
 .vertonung-medien input[type="number"] { width: 52px; }
 .vertonung-medien-trenner { font-family: var(--mono); font-size: 11px; color: var(--weich); flex: 0 0 auto; user-select: none; }
 .vertonung-fenster label { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 10.5px; color: var(--weich); }
@@ -130,7 +131,7 @@
   padding: 16px; pointer-events: auto;
 }
 .vertonung-wahl-dialog {
-  background: #231B33; border: 1px solid var(--kante); border-radius: 12px;
+  background: var(--fenster); border: 1px solid var(--kante); border-radius: 12px;
   width: min(400px, 92vw); padding: 22px; color: var(--hell);
   box-shadow: 0 20px 50px rgba(0, 0, 0, .6);
   display: flex; flex-direction: column; gap: 14px;
@@ -169,7 +170,7 @@
 
 .vertonung-projekt-leiste {
   display: flex; align-items: center; gap: 4px;
-  background: #1C152B; border: 1px solid var(--kante); border-radius: 6px;
+  background: var(--flaeche-2); border: 1px solid var(--kante); border-radius: 6px;
   padding: 4px 6px; margin: 4px 0 8px;
 }
 .vertonung-projekt-info {
@@ -177,7 +178,7 @@
 }
 .vertonung-projekt-name {
   flex: 1; min-width: 0; background: transparent; border: none; border-bottom: 1px solid transparent;
-  padding: 2px 4px; color: var(--licht); font-family: var(--display); font-weight: 700; font-size: 14px;
+  padding: 2px 4px; color: var(--hell); font-family: var(--display); font-weight: 700; font-size: 14px;
 }
 .vertonung-projekt-name:focus {
   border-bottom-color: var(--licht); outline: none; background: rgba(255, 199, 61, .06); border-radius: 3px;

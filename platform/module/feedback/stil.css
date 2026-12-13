@@ -11,7 +11,7 @@
   position: fixed; z-index: 60;
   top: 12px; right: 12px; left: auto;
   width: min(300px, calc(100vw - 24px));
-  background: #231B33; border: 1px solid var(--kante); border-radius: 10px;
+  background: var(--fenster); border: 1px solid var(--kante); border-radius: 10px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
   color: var(--hell); padding: 0 12px 12px;
 }
@@ -59,11 +59,12 @@
 }
 .feedback-fenster textarea {
   width: 100%; resize: vertical; min-height: 72px; max-height: 200px;
-  background: #2B223F; border: 1px solid var(--kante); border-radius: 6px;
+  background: var(--feld); border: 1px solid var(--kante); border-radius: 6px;
   color: var(--hell); padding: 8px 10px; font-family: var(--body); font-size: 13.5px;
   line-height: 1.4;
 }
 .feedback-fenster textarea:focus { outline: 2px solid var(--licht); outline-offset: 1px; border-color: var(--licht); }
+.feedback-fenster textarea::placeholder { color: var(--weich); opacity: 1; }
 .feedback-aktionen { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 .feedback-nav { display: flex; gap: 2px; align-items: center; }
 .feedback-nav .knopf { padding: 4px 8px; font-size: 14px; line-height: 1; }
@@ -76,7 +77,7 @@
 }
 .feedback-pin {
   position: fixed; pointer-events: auto;
-  border: 1px solid var(--licht); background: #2B223F; color: var(--hell);
+  border: 1px solid var(--licht); background: var(--feld); color: var(--hell);
   border-radius: 50%; width: 26px; height: 26px;
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; line-height: 1; cursor: pointer;
@@ -86,14 +87,14 @@
 }
 .feedback-pin:hover { transform: scale(1.15); border-color: var(--licht); }
 .feedback-pin.akzeptiert {
-  background: #1B4D2E; border-color: #3CB371; color: #4EFE84; font-weight: 700;
+  background: var(--gut-grund); border-color: var(--gut-rand); color: var(--gut-text); font-weight: 700;
 }
-.feedback-pin.akzeptiert:hover { border-color: #4EFE84; }
+.feedback-pin.akzeptiert:hover { border-color: var(--gut-text); }
 .feedback-akzeptieren-knopf {
   padding: 4px 8px; font-size: 13px; line-height: 1; color: var(--weich);
 }
 .feedback-akzeptieren-knopf.aktiv {
-  background: #1B4D2E; color: #4EFE84; border-color: #3CB371; font-weight: 700;
+  background: var(--gut-grund); color: var(--gut-text); border-color: var(--gut-rand); font-weight: 700;
 }
 .feedback-pin:focus-visible {
   outline: 2px solid var(--licht); outline-offset: 2px;

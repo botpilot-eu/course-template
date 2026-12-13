@@ -5,14 +5,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Layout
 
 - `platform/` is the actual repo content: a generic German e-learning platform (React 18, TS, Vite 5, Vitest). **It has no build step.** Apps consume it as source via aliases `@platform` → `platform/src`, `@modul` → `platform/module`, `@inhalt` → the app's `content/de`. Public API: `platform/src/index.ts`. Its `package.json` exists only for tests/typecheck.
-- `makro/` is a separate app built on the platform (not part of this repo, untracked). Don't commit it. `platform/build/yaml.ts` (Vite YAML plugin) *does* belong to the platform.
+- `uebung/` is the template app on the platform, meant to be forked so non-technical lecturers fill in their own content (often via Claude Cowork). **For any content work, follow `uebung/README.md`**: edit only `uebung/content/de/` and `uebung/public/medien/` unless asked otherwise. `makro/` is a deprecated proof of concept; don't use it as a reference or commit it.
+- `platform/build/yaml.ts` (Vite YAML plugin) belongs to the platform; apps import it from their `vite.config.ts`.
 - Root `pyproject.toml`/`.venv` are vestigial — there is no Python code.
 - Docs reference `uebung/modern`, `uebung/flow`, `docs/architecture.md`, `authoring.md` — these live outside this repo.
 
-## Commands (run inside `platform/`, npm)
+## Commands (npm; `platform/` and `uebung/` are separate npm projects)
 
-- `npm test` / `npm run test:watch` — Vitest (jsdom) against `platform/fixture/content`
-- `npm run typecheck` — `tsc --noEmit` (strict); the only static check, no linter/formatter configured
+- `platform/`: `npm test` (Vitest/jsdom against `platform/fixture/content`), `npm run typecheck` — `tsc --noEmit` (strict); the only static check, no linter/formatter configured
+- `uebung/`: `npm run dev`, `npm test` (content tree, custom refs, media files, jump targets), `npm run build` (`tsc --noEmit && vite build` → `dist/`)
 - Single test: `npx vitest run test/<file>.test.ts` or `npx vitest run -t "<name>"`
 
 ## Conventions
