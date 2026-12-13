@@ -9,30 +9,34 @@
 /* ==== Chat-Feld (Einstellungsdialog) ==== */
 .chat-feld { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--weich); margin-bottom: 12px; }
 .chat-feld input {
-  background: #2B223F; border: 1px solid var(--kante); border-radius: 6px;
+  background: var(--feld); border: 1px solid var(--kante); border-radius: 6px;
   color: var(--hell); padding: 8px 10px; font-family: var(--mono); font-size: 13px;
 }
 .chat-feld input:focus { outline: 2px solid var(--licht); outline-offset: 1px; border-color: var(--licht); }
 .chat-feld select {
-  background: #2B223F; border: 1px solid var(--kante); border-radius: 6px;
+  background: var(--feld); border: 1px solid var(--kante); border-radius: 6px;
   color: var(--hell); padding: 8px 10px; font-family: var(--mono); font-size: 13px;
 }
 .chat-feld select:focus { outline: 2px solid var(--licht); outline-offset: 1px; border-color: var(--licht); }
-.chat-feld select option { background: #2B223F; color: var(--hell); }
+.chat-feld select option { background: var(--feld); color: var(--hell); }
+.chat-feld input::placeholder { color: var(--weich); opacity: 1; }
 .chat-ladehinweis { font-size: 12.5px; color: var(--weich); margin: 0 0 12px; }
 .chat-auth-zeile, .chat-key-zeile { display: flex; gap: 8px; align-items: center; }
 .chat-auth-zeile input, .chat-key-zeile input, .chat-key-zeile select { flex: 1; min-width: 0; }
+/* opacity .35 der globalen :disabled-Regel macht den Text auf hellem Grund unlesbar. */
+.chat-auth-zeile .knopf:disabled { opacity: 1; background: var(--feld); color: var(--weich); }
 .chat-key-zeile .knopf { flex: 0 0 auto; }
-.chat-erfolg { font-size: 12.5px; color: #4ade80; margin: 4px 0 0; }
+.chat-erfolg { font-size: 12.5px; color: var(--gut-text); margin: 4px 0 0; }
 
 /* ==== Chat-Fenster — frei schwebend, unten rechts, Ziehgriff = Kopfleiste ==== */
 .chat-kurs-auth { display: flex; flex-direction: column; gap: 12px; padding: 8px 0; }
 .chat-kurs-hinweis { font-size: 13.5px; line-height: 1.45; color: var(--hell); margin: 0; }
 .chat-kurs-form { display: flex; flex-direction: column; gap: 8px; }
 .chat-kurs-form input {
-  background: #2B223F; border: 1px solid var(--kante); border-radius: 6px;
+  background: var(--feld); border: 1px solid var(--kante); border-radius: 6px;
   color: var(--hell); padding: 8px 10px; font-family: var(--mono); font-size: 13.5px;
 }
+.chat-kurs-form input::placeholder { color: var(--weich); opacity: 1; }
 .chat-kurs-form input:focus { outline: 2px solid var(--licht); outline-offset: 1px; border-color: var(--licht); }
 .chat-fenster {
   position: fixed; z-index: 60;
@@ -40,7 +44,7 @@
   width: min(380px, calc(100vw - 24px));
   max-height: min(560px, calc(100vh - 24px));
   display: flex; flex-direction: column;
-  background: #231B33; border: 1px solid var(--kante); border-radius: 10px;
+  background: var(--fenster); border: 1px solid var(--kante); border-radius: 10px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
   color: var(--hell); padding: 0 12px 12px;
 }
@@ -60,20 +64,21 @@
 .chat-leer { font-size: 12.5px; color: var(--weich); margin: 0; }
 .chat-nachricht { font-size: 13.5px; line-height: 1.45; padding: 7px 10px; border-radius: 8px; overflow-wrap: anywhere; }
 .chat-nachricht.chat-nutzer { align-self: flex-end; background: var(--licht); color: #241C05; max-width: 88%; }
-.chat-nachricht.chat-assistent { align-self: flex-start; background: #2B223F; border: 1px solid var(--kante); max-width: 92%; }
+.chat-nachricht.chat-assistent { align-self: flex-start; background: var(--feld); border: 1px solid var(--kante); max-width: 92%; }
 .chat-nachricht.chat-assistent p { margin: 0 0 8px; }
 .chat-nachricht.chat-assistent p:last-child { margin-bottom: 0; }
-.chat-nachricht.chat-assistent code { background: rgba(255, 255, 255, .08); border-radius: 3px; padding: 1px 4px; font-family: var(--mono); font-size: 12px; }
+.chat-nachricht.chat-assistent code { background: var(--hover-schleier); border-radius: 3px; padding: 1px 4px; font-family: var(--mono); font-size: 12px; }
 .chat-fehler { font-size: 12.5px; color: var(--warn); margin: 0 0 8px; white-space: pre-line; }
-.chat-selektion { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; background: rgba(255, 255, 255, .06); border: 1px solid var(--kante); border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; font-size: 12px; color: var(--weich); }
+.chat-selektion { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; background: var(--hover-schleier); border: 1px solid var(--kante); border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; font-size: 12px; color: var(--weich); }
 .chat-selektion-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; max-height: calc(1.35em * 3); word-break: break-word; }
 .chat-selektion-loeschen { background: transparent; border: 1px solid var(--kante); border-radius: 4px; color: var(--weich); font-size: 11px; padding: 1px 6px; cursor: pointer; flex: 0 0 auto; margin-top: 1px; }
 .chat-selektion-loeschen:hover { color: var(--licht); border-color: var(--licht); }
 .chat-fenster textarea {
   width: 100%; resize: vertical; min-height: 48px; max-height: 160px;
-  background: #2B223F; border: 1px solid var(--kante); border-radius: 6px;
+  background: var(--feld); border: 1px solid var(--kante); border-radius: 6px;
   color: var(--hell); padding: 8px 10px; font-family: var(--body); font-size: 13.5px;
   line-height: 1.4;
 }
 .chat-fenster textarea:focus { outline: 2px solid var(--licht); outline-offset: 1px; border-color: var(--licht); }
+.chat-fenster textarea::placeholder { color: var(--weich); opacity: 1; }
 .chat-aktionen { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; }
