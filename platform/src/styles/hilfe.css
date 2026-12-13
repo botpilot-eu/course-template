@@ -1,0 +1,102 @@
+/*
+ * Buch-Overlay, Hilfe-Overlay und Tour — aus platform.css herausgelöst,
+ * damit der SCORM-Overlay (scormplayer/overlay) sie laden kann, ohne das
+ * ganze Plattform-Stylesheet mitzunehmen: dessen main.tsx importiert nur
+ * tokens.css + dieses hilfe.css + sein eigenes overlay.css. platform.css
+ * selbst bindet diese Datei per @import ein — für modern/makro/flow ändert
+ * sich dadurch nichts, .buch/.bs gehört weiterhin zu rahmen/Buch.tsx und
+ * rahmen/Kapitelseite.tsx, nicht nur zur Hilfe.
+ *
+ * Token-Voraussetzung: --papier, --tinte, --gold-buch usw. aus tokens.css,
+ * das jeder Wirt ohnehin lädt.
+ */
+
+/* ==== Buch — Overlay „Erklärung & Hintergrund" (helle Buchseite) ==== */
+.buch { position: fixed; inset: 0; background: rgba(10, 8, 16, .94); z-index: 60; overflow-y: auto; padding: 24px 14px 70px; backdrop-filter: blur(4px) }
+.bs { max-width: 690px; margin: 0 auto; background: var(--papier); color: var(--tinte); border-radius: 8px; padding: 34px 34px 44px; box-shadow: 0 26px 70px rgba(0, 0, 0, .6) }
+.bs h2 { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: .95; margin: 0 0 4px }
+.bs h3 { font-family: var(--display); font-weight: 800; font-size: 29px; line-height: 1; margin: 34px 0 8px }
+.bs h3::before {
+  content: attr(data-nr); font-family: var(--mono); font-size: 10px; font-weight: 500;
+  color: var(--gold-buch); letter-spacing: .18em; display: block; margin-bottom: 6px; text-transform: uppercase;
+}
+.bs p { font-size: 17px; line-height: 1.62; margin: 0 0 12px }
+.bs p.lead { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinte-weich); margin-bottom: 22px }
+.bs strong { font-weight: 700 }
+.bs details { border-top: 1px solid var(--papier-linie); padding: 12px 0; margin-top: 8px }
+.bs summary { cursor: pointer; font-weight: 700; font-size: 16px }
+.bs dl { margin: 0 }
+.bs dt { font-weight: 700; margin-top: 12px; font-size: 16px }
+.bs dd { margin: 2px 0 0; color: var(--tinte-weich2); font-size: 15.5px; line-height: 1.5 }
+.bs .zeitleiste { border-left: 2px solid var(--zeitleiste-linie); padding-left: 16px; margin: 14px 0 }
+.bs .zeitleiste div { margin-bottom: 11px }
+.bs .zeitleiste b { font-family: var(--mono); font-size: 13px; color: var(--gold-buch); display: block }
+.zu { display: flex; justify-content: flex-end }
+/* Markdown-Headings im Buch-Blatt deutlich kleiner als die Seiten-Typografie
+ * (globales h1 = clamp(40px,7vw,74px), .bs h2 = 44px sind hier zu groß). */
+.buch .bs h1 { font-size: 30px; line-height: 1.08; margin: 0 0 10px; letter-spacing: 0 }
+.buch .bs h2 { font-size: 22px; line-height: 1.15; margin: 26px 0 8px }
+.buch .bs h3 { font-size: 18px; margin: 22px 0 6px }
+/* Der Zurück-Knopf: ganze Fläche greifbar - keine tote Unterkante durch das
+ * translateY beim Drücken, großzügige Treffläche (Touch). */
+.buch .zu .knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 96px;
+}
+.buch .zu .knopf:active { transform: none }
+
+/* ==== Hilfe — Plattform-Overlay (helle Buchseite wie .buch/.bs, siehe oben) ==== */
+.hilfe-zu { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap }
+.hilfe-schalter { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: var(--tinte-weich2); cursor: pointer; user-select: none }
+.hilfe-schalter .kippe { width: 38px; height: 21px; border-radius: 11px; background: var(--papier-linie); position: relative; flex: 0 0 auto }
+.hilfe-schalter .kippe::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .16s ease }
+.hilfe-schalter input:checked + .kippe { background: var(--gut) }
+.hilfe-schalter input:checked + .kippe::after { left: 19.5px }
+.hilfe-schalter input { position: absolute; opacity: 0; width: 0; height: 0 }
+.hilfe-tour-cta { display: flex; justify-content: center; margin: 22px 0 4px }
+.hilfe-tour-cta .knopf { width: auto }
+/* Die Werkzeug-Abschnitte am Ende der Hilfe (hilfeAbschnitt, siehe
+ * rahmen/Hilfe.tsx und werkzeuge/registry.ts) sind <details> — dieselbe
+ * Optik wie .bs details oben, keine eigenen Regeln nötig. */
+
+/* ==== Tour — frei schwebendes Fenster wie .feedback-fenster, nur hell ==== */
+.tour-fenster {
+  position: fixed; z-index: 66;
+  width: min(320px, calc(100vw - 24px));
+  background: var(--papier); border: 1px solid var(--papier-linie); border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
+  color: var(--tinte); padding: 0 14px 14px;
+}
+.tour-griff {
+  cursor: grab; user-select: none; touch-action: none;
+  padding: 10px 4px 8px; margin: 0 -4px 8px;
+  border-bottom: 1px solid var(--papier-linie);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.tour-griff:active { cursor: grabbing; }
+.tour-titel-gruppe { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.tour-griff h3 { font-family: var(--display); font-weight: 800; font-size: 18px; margin: 0; color: var(--tinte); }
+.tour-zaehler { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--tinte-weich); flex: 0 0 auto; }
+.tour-schliessen {
+  background: transparent; border: none; color: var(--tinte-weich);
+  font-size: 15px; cursor: pointer; padding: 2px 6px; border-radius: 4px;
+}
+.tour-schliessen:hover { color: var(--gold-buch-hover); }
+.tour-koerper h4 { font-family: var(--display); font-weight: 800; font-size: 18px; margin: 0 0 6px; color: var(--tinte); }
+.tour-koerper p { font-size: 14px; line-height: 1.5; margin: 0; color: var(--tour-text); }
+.tour-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; }
+
+.tour-spotlight {
+  position: fixed; z-index: 65; pointer-events: none;
+  border: 3px solid var(--licht); border-radius: 8px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--licht) 25%, transparent), 0 0 22px 4px color-mix(in srgb, var(--licht) 50%, transparent);
+  transition: top .3s ease, left .3s ease, width .3s ease, height .3s ease;
+  animation: tour-puls 1.8s ease-in-out infinite;
+}
+@keyframes tour-puls {
+  0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--licht) 25%, transparent), 0 0 22px 4px color-mix(in srgb, var(--licht) 50%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--licht) 15%, transparent), 0 0 30px 8px color-mix(in srgb, var(--licht) 35%, transparent); }
+}

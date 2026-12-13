@@ -1,0 +1,16 @@
+# Landing-Route des Fixture-Baums.
+marke: Fixture
+titel: Testkurs der Plattform
+leads:
+  - Ein minimaler Kurs, damit die Rahmenkomponenten ohne die Serie A–F geprüft werden können.
+kette:
+  - nr: X
+    titel: Die Beispielübung
+    text: Zwei Stationen, ein Custom-Baustein, ein Sortierbrett.
+    teil: Teil 1
+    uebung: X
+  - nr: Y
+    titel: Die zweite Übung
+    text: Ziel des Kettensprungs über die Übungsgrenze hinweg.
+    teil: Teil 1
+    uebung: Y

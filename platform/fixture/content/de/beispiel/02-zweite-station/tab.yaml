@@ -1,0 +1,10 @@
+name: Die zweite Station
+opt: ja
+band:
+  ueberschrift: Die zweite Station
+werk:
+  voll:
+    - md: Eine einspaltige Station ohne Aufträge — sie gilt sofort als erledigt.
+    - bild: { quelle: bild.png, alt: Ein Beispielbild }
+    - ton: { quelle: ton.mp3, titel: Ein Beispielton }
+    - abzweig: { titel: Ein Umweg, text: Führt zum Sortierbrett., knopf: Zum Sortierbrett, ziel: sortierbrett }

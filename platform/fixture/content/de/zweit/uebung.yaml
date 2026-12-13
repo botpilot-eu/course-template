@@ -1,0 +1,11 @@
+# Zweite Übung des Fixture-Baums — nur Ziel des Kettensprungs im Test
+# (kettensprung.test.tsx): eine Station ohne Aufträge und ohne Ton,
+# mehr braucht der Sprung über die Übungsgrenze hinweg nicht.
+id: Y
+slug: zweit
+typzeile: Testkurs der Plattform · Teil 1
+titel: Die zweite Übung
+untertitel: Eine einzige Station als Ende der Kette.
+leitfarbe: licht
+stationen:
+  - { nr: 1, dir: 01-einzige-station }

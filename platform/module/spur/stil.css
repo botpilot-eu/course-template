@@ -1,0 +1,119 @@
+/*
+ * Stile des Datenspende-Moduls (vormals spur) — Kopfleisten-Symbol samt
+ * Aufzeichnungszustand, das Verwaltungsfenster, die Sitzungsverwaltung und
+ * die Einladung am Übungsende.
+ *
+ * Die Sitzungsverwaltungs-Klassen (.slug-*, .sitzung*, .verfolgung-*)
+ * standen bis zur Datenspende-Umstellung in src/styles/platform.css, weil
+ * SpurEinstellungen.tsx dort im Einstellungsdialog lebte. Jetzt lebt das
+ * Modul mit eigenem Fenster hier, wie chat/feedback/vertonung auch je ein
+ * stil.css neben sich haben. Weil werkzeug.tsx dieses Stylesheet importiert,
+ * gilt es unverändert auch im SCORM-Overlay-Bundle (siehe dessen
+ * vite.config.ts).
+ */
+
+/* ==== Kopfleisten-Symbol: Zustand sichtbar auch ohne Farbe ====
+ * Grundfarben/-rahmen kommen aus der geteilten Regel in platform.css
+ * (.einstellungen-knopf, .chat-knopf, … .datenspende-knopf); hier nur, was
+ * den Zustand zeigt. */
+.datenspende-knopf { position: relative; }
+.datenspende-punkt { display: none; }
+.datenspende-aktiv .datenspende-punkt {
+  display: block; position: absolute; top: 1px; right: 1px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gut, #4ade80);
+  animation: datenspende-puls 2.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .datenspende-aktiv .datenspende-punkt { animation: none; }
+}
+@keyframes datenspende-puls {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--gut, #4ade80) 50%, transparent); }
+  50% { opacity: .7; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gut, #4ade80) 0%, transparent); }
+}
+.datenspende-pausiert { opacity: .5; }
+.datenspende-pausiert svg { position: relative; }
+.datenspende-pausiert::after {
+  content: ""; position: absolute; left: 6px; right: 6px; top: 50%;
+  border-top: 1.5px solid currentColor; transform: rotate(-32deg);
+}
+
+/* ==== Verwaltungsfenster — frei schwebend, nicht modal: die Übung bleibt
+ * daneben bedienbar; kein Abdunkeln, kein Klick-draußen-Schließen ==== */
+.datenspende-dialog {
+  position: fixed; top: 12px; right: 12px; z-index: 70;
+  background: var(--fenster); border: 1px solid var(--kante); border-radius: 12px;
+  width: min(500px, calc(100vw - 24px)); padding: 24px; color: var(--hell);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+  max-height: calc(100vh - 24px); overflow-y: auto;
+}
+/* Kopfleiste = Ziehgriff (Muster .feedback-griff): nur sie verschiebt das
+ * Fenster, das ✕ drin darf beim Drücken nicht mitziehen. */
+.datenspende-kopf {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px; border-bottom: 1px solid var(--kante); padding-bottom: 12px;
+  cursor: grab; user-select: none; touch-action: none;
+}
+.datenspende-kopf:active { cursor: grabbing; }
+.datenspende-kopf h3 { font-family: var(--display); font-weight: 800; font-size: 24px; margin: 0; color: var(--hell); }
+.datenspende-schliessen {
+  background: transparent; border: none; color: var(--weich); font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px;
+}
+.datenspende-schliessen:hover { color: var(--licht); }
+.datenspende-motto { font-style: italic; margin-top: 4px; }
+
+/* ==== Sitzungsverwaltung (Slug, Sitzungen, Übersicht) ==== */
+/* Kürzel und Aufzeichnungsschalter in einer Zeile; der Schalter rückt an
+ * das rechte Ende. margin-bottom:0 gegen die .einstellungen-abschnitt-
+ * Regel (drei Klassen schlagen zwei, auch im SCORM-Overlay). */
+.slug-zeile { display: flex; align-items: center; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+.einstellungen-abschnitt .slug-zeile .einstellungen-schalter { margin-left: auto; margin-bottom: 0; }
+.slug-wert { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--licht); background: var(--feld); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--kante); }
+.sitzungen-kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sitzungen-liste { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
+.sitzung-karte { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--feld); border: 1px solid var(--kante); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+.sitzung-karte.aktiv { border-color: var(--licht); background: var(--feld-aktiv); }
+.sitzung-info { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+/* Umbruch erlaubt: die Namen sind ein langes underscores-Ding ohne
+ * Leerraum — overflow-wrap:anywhere bricht auch mitten drin, statt
+ * abzuschneiden (kein nowrap/ellipsis mehr). */
+.sitzung-name { font-family: var(--mono); font-size: 12px; color: var(--hell); overflow-wrap: anywhere; }
+.sitzung-name-eingabe {
+  font-family: var(--mono); font-size: 12px; color: var(--hell); background: var(--feld);
+  border: 1px solid var(--licht); border-radius: 4px; padding: 2px 6px; min-width: 0; flex: 1;
+}
+.sitzung-badge { font-size: 10px; background: var(--licht); color: var(--auf-licht); font-weight: 700; padding: 1px 5px; border-radius: 4px; text-transform: uppercase; }
+.sitzung-aktionen { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.loeschen-knopf, .umbenennen-knopf { padding: 2px 6px; font-size: 12px; }
+.verfolgung-abschnitte { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.verfolgung-abschnitte li { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--weich); }
+.verfolgung-abschnitte .va-name { flex: 1; color: var(--hell); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.verfolgung-abschnitte .va-zahl, .verfolgung-abschnitte .va-zeit { font-family: var(--mono); font-size: 12px; flex: 0 0 auto; }
+.einstellungen-verfolgung-aktionen { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+/* ==== Ansehen: aufgezeichnete Ereignisse + Sprung ==== */
+.datenspende-ansehen summary { cursor: pointer; font-size: 13px; color: var(--weich); margin: 8px 0 4px; }
+.datenspende-liste { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow-y: auto; }
+.datenspende-eintrag { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; color: var(--weich); padding: 3px 0; border-bottom: 1px solid var(--kante); }
+.datenspende-zeit { font-family: var(--mono); font-size: 11px; flex: 0 0 auto; }
+.datenspende-ereignis { flex: 1; color: var(--hell); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.datenspende-station { font-size: 10.5px; color: var(--gestalt); flex: 0 0 auto; }
+.datenspende-eintrag .knopf { padding: 1px 6px; font-size: 11px; flex: 0 0 auto; }
+
+/* Kurze Markierung eines wiedergefundenen Elements (springen.ts). */
+.datenspende-treffer {
+  outline: 3px solid var(--licht) !important; outline-offset: 2px;
+  transition: outline-color .3s ease;
+}
+
+/* ==== Die Einladung am Übungsende: ruhiger Streifen, kein Overlay ==== */
+.datenspende-einladung {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 55; max-width: min(560px, calc(100vw - 24px));
+  background: var(--fenster); border: 1px solid var(--kante); border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+  padding: 12px 16px; color: var(--hell);
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.datenspende-einladung p { margin: 0; font-size: 13.5px; flex: 1; min-width: 200px; }
+.datenspende-einladung-aktionen { display: flex; gap: 6px; flex: 0 0 auto; flex-wrap: wrap; }

@@ -1,0 +1,14 @@
+# Beispielübung des Fixture-Baums — deckt ab, was die Rahmen-Tests brauchen:
+# zwei Stationen, Auto- und Selbst-Häkchen, ein Custom-Baustein, ein Buch
+# und ein Sortierbrett.
+id: X
+slug: beispiel
+typzeile: Testkurs der Plattform · Teil 1
+titel: Die Beispielübung
+untertitel: Zwei Stationen, damit der Rahmen etwas zu tragen hat.
+leitfarbe: licht
+buch: buch.md
+sortierbrett: karten.yaml
+stationen:
+  - { nr: 1, dir: 01-erste-station }
+  - { nr: 2, dir: 02-zweite-station }

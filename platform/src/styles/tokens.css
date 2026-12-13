@@ -1,0 +1,154 @@
+/*
+ * Design-Tokens der Übungsserie — die eine Stelle für globale Gestaltungs-Entscheidungen.
+ * Portiert 1:1 aus den Standalone-Übungen (uebung/A-wortvorhersager.html u. a.).
+ *
+ * Sprachregelung der Serie:
+ *   gelb  = „hier kannst du etwas machen" / „hier schau hin" (Hebel, Knöpfe, Spitzenreiter)
+ *   grün  = richtig / sicher
+ *   rot   = falsch / aufpassen
+ *
+ * Themen: :root trägt die dunkle Vorgabe — unverändert, damit Apps ohne
+ * Themenwahl (modern, flow) exakt wie bisher aussehen, ob sie data-thema
+ * setzen oder nicht ("dunkel" liest hier dieselben Werte wie kein Attribut).
+ * :root[data-thema='hell'] überschreibt, was sich zwischen den Themen
+ * unterscheidet (siehe @platform/thema). Was unverändert bleibt — die
+ * gelbe Bedienfläche, die immer helle Buchseite —, steht nur einmal da.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Bühne: die dunklen Flächen, von hinten nach vorn */
+  --studio: #16131E;   /* Seitenhintergrund (der Raum) */
+  --buehne: #221C30;   /* die Show-Fläche */
+  --karte: #2C2440;    /* Kästen und Karten */
+  --karte2: #352B4C;   /* hellere Kästen, Knöpfe */
+  --kante: #463A61;    /* Rahmenlinien */
+  --glanz: #2E2542;    /* Lichtkegel hinter dem Kopfbereich */
+
+  /* Weitere Flächenabstufungen des Rahmens (Kopf, Reiter, Auftragsband,
+   * Fenster der Werkzeuge) — von dunkel nach hell durchnummeriert. */
+  --flaeche-1: #191526;        /* Kapitelmarke */
+  --flaeche-1-hover: #241D38;
+  --flaeche-2: #1D1829;        /* Reiterleiste */
+  --flaeche-3: #221B34;        /* Auftragskasten */
+  --flaeche-4: #251E39;        /* Hinweiskasten, Sortierbrett-Knöpfe */
+  --flaeche-5: #2A2240;        /* Auftragsband, Merksatz „kern" (Verlauf) */
+  --fenster: #231B33;          /* Einstellungen, Chat-, Feedback-, Vertonungsfenster */
+  --feld: #2B223F;             /* Eingabefelder, Sitzungs-/Paletten-Karten */
+  --feld-aktiv: #33284A;       /* aktiver Zustand solcher Karten */
+  --schwebe: #2A2340;          /* Glossar-Tooltip */
+  --schwebe-text: #B7B0CE;     /* Tooltip-Fließtext — --schwebe bleibt in beiden Themen dunkel */
+  --schwebe-text-stark: #EFEBF7;
+  --merk-glanz: #3A2E14;       /* Merksatz „kern" (Verlaufsanfang) */
+  --kippe-aus: #3E3455;        /* Kippschalter, ausgeschaltet */
+  --knopf-hover-bg: #3F3459;
+  --rand-hell: #5B4C7C;        /* hellerer Rand im Hover */
+  --linie-durch: #5B5279;      /* Durchstreichung erledigter Aufträge */
+  --hover-schleier: rgba(255, 255, 255, .1);
+
+  /* Licht: das serienweite Gelb — alles, was man anfassen soll.
+   * Bleibt in beiden Themen gleich: eine gefüllte Fläche mit dunkler
+   * Schrift trägt auf hellem wie auf dunklem Grund. */
+  --licht: #F2C14E;
+  --licht2: #FFDD8E;   /* helleres Gelb für Verläufe (z. B. Spitzenreiter-Balken) */
+  --licht-rand: #C79A2E;
+  --licht-hover: #FFD873;
+  --auf-licht: #241C05;        /* dunkle Schrift auf gelbem Grund */
+
+  /* Signalfarben */
+  --gut: #34C77B;      /* richtig / sicher */
+  --warn: #F2585B;     /* falsch / aufpassen */
+  --kalt: #4FC8E8;     /* kühles Blau (flache Listen, sachliche Hinweise) */
+  --gut-text: #4EFE84;         /* Erfolgstext in Chat/Feedback */
+  --gut-grund: #1B4D2E;        /* Erfolgsfläche (akzeptiertes Feedback) */
+  --gut-rand: #3CB371;
+  --auf-gut: #0A2417;          /* Häkchen-Glyphe auf grüner Fläche */
+
+  /* Kandidatenliste: Balkenfarbe der Nicht-Spitzenreiter */
+  --kand: #8A78F0;
+
+  /* Kategorienfarben des Sortierbretts und der Merksätze (kein Rot/Grün, da für falsch/richtig reserviert) */
+  --grund: #E8A33D;    /* Grundprinzip · bleibt (Amber/Orange) */
+  --umgang: #C86BD9;   /* Umgangssache · du musst es wissen (Violett/Purple) */
+  --besser: #2BB8A8;   /* Wird besser · technischer Fortschritt (Teal/Cyan) */
+  --gestalt: #5B8CF7;  /* Gestaltungssache · jemand entscheidet (Blau) */
+
+  /* Text */
+  --hell: #EFEBF7;     /* Haupttext */
+  --weich: #B7B0CE;    /* Nebentext — 7:1 auf --karte, damit auch die
+                          kleine Mono-Schrift (Hinweise, Prozente, Fußzeilen)
+                          lesbar bleibt und nicht nur elegant aussieht */
+
+  /* Die immer helle Buchseite (Buch-Overlay, Tour, Hilfe) — ein fester
+   * Scrim deckt in beiden Themen die App dahinter vollständig ab, darum
+   * bleibt dieses "Papier" themenunabhängig ein einziger Satz Werte. */
+  --papier: #F4F1EE;
+  --tinte: #221C30;
+  --papier-linie: #DBD4CB;
+  --zeitleiste-linie: #C9CEDA;
+  --tinte-weich: #6E6690;
+  --tinte-weich2: #4C4460;
+  --tour-text: #3A324E;
+  --gold-buch: #9A7A22;
+  --gold-buch-hover: #B8862E;
+
+  /* Schriftrollen */
+  --display: "Darker Grotesque", "Helvetica Neue", Arial, sans-serif; /* große Überschriften */
+  --body: "Figtree", "Helvetica Neue", Arial, sans-serif;             /* Fließtext, Knöpfe */
+  --mono: "IBM Plex Mono", Consolas, monospace;                       /* Zahlen, Kicker, Labels */
+
+  /* Leitfarbe: der eine Akzent je Übung (Standard: das Serien-Gelb) */
+  --leit: var(--licht);
+}
+
+/*
+ * Helles Thema — Vorgabe von uebung/makro (siehe dort src/konfig.ts),
+ * abrufbar über den Einstellungsdialog, wo eine App mehr als ein Thema
+ * deklariert (konfig().themen). modern und flow deklarieren keins und
+ * setzen darum nie data-thema='hell' — dieser Block bleibt für sie toter Code.
+ */
+:root[data-thema='hell'] {
+  color-scheme: light;
+
+  --studio: #EFEAE0;
+  --buehne: #F7F4EE;
+  --karte: #FFFFFF;
+  --karte2: #ECE6D8;
+  --kante: #D9D0BC;
+  --glanz: #F3ECDA;
+
+  --flaeche-1: #E7E0CE;
+  --flaeche-1-hover: #DED5BE;
+  --flaeche-2: #EFE9DA;
+  --flaeche-3: #FFFFFF;
+  --flaeche-4: #F1ECDF;
+  --flaeche-5: #EFE7D4;
+  --fenster: #FFFFFF;
+  --feld: #F3EFE4;
+  --feld-aktiv: #E9E0C9;
+  --schwebe: #2A2340;   /* Tooltip bleibt dunkel — er liegt über beiden Themen frei im Raum */
+  --merk-glanz: #FBEFCB;
+  --kippe-aus: #D9D2C0;
+  --knopf-hover-bg: #E4DCC6;
+  --rand-hell: #B9AD8E;
+  --linie-durch: #A99A78;
+  --hover-schleier: rgba(0, 0, 0, .06);
+
+  --gut: #0F7A45;
+  --warn: #C42B2E;
+  --kalt: #1C7FA0;
+  --gut-text: #0F7A45;
+  --gut-grund: #D7F3E3;
+  --gut-rand: #34C77B;
+  --auf-gut: #EAFBF1;          /* helles Häkchen — --gut ist im Hellen ein dunkles Grün */
+
+  --kand: #6A4FE0;
+
+  --grund: #B3752A;
+  --umgang: #9B3FB0;
+  --besser: #1E8578;
+  --gestalt: #2A5FD9;
+
+  --hell: #241F30;
+  --weich: #5B5470;
+}

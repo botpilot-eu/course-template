@@ -1,0 +1,10 @@
+intro: Ordne die Aussagen den beiden Fächern zu.
+runde: 2
+faecher:
+  - { id: stimmt, titel: Stimmt, text: Die Aussage trifft zu. }
+  - { id: stimmt-nicht, titel: Stimmt nicht, text: Die Aussage trifft nicht zu. }
+karten:
+  - { t: Das Modell sagt Wörter vorher., a: stimmt, e: Genau das ist sein Mechanismus. }
+  - { t: Das Modell schlägt in einer Datenbank nach., a: stimmt-nicht, e: Es rechnet, es sucht nicht. }
+  - { t: Die Temperatur steuert die Streuung., a: stimmt, e: Höher heißt breiter gestreut. }
+  - { t: Das Modell merkt sich das Gespräch von allein., a: stimmt-nicht, e: Der Verlauf wird jedes Mal mitgeschickt. }

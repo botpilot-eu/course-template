@@ -1,0 +1,193 @@
+/*
+ * Stile des Vertonungs-Moduls — Werkzeugfenster, Szenen- und
+ * Ereignisliste, Bühne mit Zeiger und Folie, Countdown und Auswahl.
+ *
+ * Stand bis zur Plattform-Extraktion in src/styles/platform.css der App.
+ * Das Modul hatte kein eigenes Stylesheet.
+ */
+
+/* ==== Vertonung — Schalter im Feedback-Fenster, Werkzeugfenster, Bühne ====
+ *
+ * Wie chat/ hat vertonung/ kein eigenes Stylesheet: alles, was die Plattform
+ * beschriftet, wird hier gestaltet. Die Geometrie ist die der beiden anderen
+ * schwebenden Fenster (.feedback-fenster, .chat-fenster), nur breiter — die
+ * Ereignisliste braucht Platz. */
+.vertonung-fenster {
+  position: fixed; z-index: 61;
+  width: min(340px, calc(100vw - 24px));
+  min-width: 280px;
+  max-width: min(900px, calc(100vw - 24px));
+  min-height: 240px;
+  max-height: min(92vh, calc(100vh - 24px));
+  display: flex; flex-direction: column; overflow: auto; scrollbar-width: thin;
+  resize: both;
+  background: #231B33; border: 1px solid var(--kante); border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+  color: var(--hell); padding: 0 12px 12px;
+}
+.vertonung-griff {
+  cursor: grab; user-select: none; touch-action: none;
+  padding: 10px 4px 8px; margin: 0 -4px 8px;
+  border-bottom: 1px solid var(--kante);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  position: sticky; top: 0; background: #231B33; z-index: 1;
+}
+.vertonung-werkzeuge { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.vertonung-schliessen {
+  background: transparent; border: none; color: var(--weich);
+  font-size: 15px; cursor: pointer; padding: 2px 6px; border-radius: 4px;
+}
+.vertonung-schliessen:hover { color: var(--licht); }
+.vertonung-griff:active { cursor: grabbing; }
+.vertonung-griff h3 { font-family: var(--display); font-weight: 800; font-size: 18px; margin: 0; color: var(--hell); }
+.vertonung-uhr { font-family: var(--mono); font-size: 12px; color: var(--weich); font-variant-numeric: tabular-nums; }
+.vertonung-fenster h4 {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--weich); margin: 12px 0 6px; font-weight: 500;
+}
+.vertonung-leiste { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vertonung-leiste .knopf { padding: 4px 10px; font-size: 12.5px; }
+.vertonung-pegel { width: 64px; height: 8px; flex: 0 0 auto; }
+.vertonung-punkt { width: 9px; height: 9px; border-radius: 50%; background: var(--warn); flex: 0 0 auto; animation: vertonung-pulsen 1.2s ease-in-out infinite; }
+@keyframes vertonung-pulsen { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
+@media (prefers-reduced-motion: reduce) { .vertonung-punkt { animation: none } }
+.vertonung-fehler { font-size: 12.5px; color: var(--warn); margin: 8px 0 0; line-height: 1.35; }
+.vertonung-meldung { font-size: 12.5px; color: var(--gut); margin: 8px 0 0; }
+.vertonung-leer { font-size: 12.5px; color: var(--weich); margin: 0; line-height: 1.35; }
+
+.vertonung-szenen, .vertonung-medien, .vertonung-ereignisse { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.vertonung-ereignisse { max-height: 280px; overflow-y: auto; scrollbar-width: thin; }
+.vertonung-szenen li, .vertonung-medien li, .vertonung-ereignisse li {
+  display: flex; align-items: center; gap: 6px;
+  background: #2B223F; border: 1px solid var(--kante); border-radius: 6px; padding: 4px 6px;
+}
+.vertonung-szenen li[data-an="ja"] { border-color: var(--licht); }
+.vertonung-ereignisse li[data-verloren="ja"] { border-color: var(--warn); }
+.vertonung-fenster input[type="text"], .vertonung-name, .vertonung-wert {
+  background: transparent; border: none; border-bottom: 1px solid transparent;
+  color: var(--hell); font-family: var(--body); font-size: 13px; padding: 2px 0; min-width: 0;
+}
+.vertonung-name { flex: 1; }
+.vertonung-wert { flex: 0 0 56px; font-family: var(--mono); font-size: 11.5px; }
+.vertonung-name:focus, .vertonung-wert:focus { outline: none; border-bottom-color: var(--licht); }
+.vertonung-fenster input[type="number"] {
+  width: 62px; flex: 0 0 auto; background: #231B33; border: 1px solid var(--kante); border-radius: 4px;
+  color: var(--hell); font-family: var(--mono); font-size: 11.5px; padding: 2px 4px;
+}
+.vertonung-medien input[type="number"] { width: 52px; }
+.vertonung-medien-trenner { font-family: var(--mono); font-size: 11px; color: var(--weich); flex: 0 0 auto; user-select: none; }
+.vertonung-fenster label { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 10.5px; color: var(--weich); }
+.vertonung-dauer { font-family: var(--mono); font-size: 11px; color: var(--weich); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.vertonung-szenenknoepfe { display: flex; gap: 1px; flex: 0 0 auto; }
+.vertonung-fenster .knopf.leise { padding: 2px 5px; font-size: 12px; line-height: 1.2; }
+.vertonung-art { font-family: var(--mono); font-size: 10px; letter-spacing: .05em; color: var(--kand); flex: 0 0 46px; }
+.vertonung-beschriftung, .vertonung-datei { flex: 1; font-size: 12px; color: var(--hell); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vertonung-verloren { font-family: var(--mono); font-size: 10px; color: var(--warn); flex: 0 0 auto; }
+.vertonung-aktionen { display: flex; gap: 8px; margin-top: 8px; }
+.vertonung-aktionen .knopf { padding: 4px 10px; font-size: 12.5px; }
+
+.vertonung-tasten {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em;
+  color: var(--weich); margin: 6px 0 0;
+}
+.vertonung-transport { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.vertonung-zeitregler { flex: 1; min-width: 0; accent-color: var(--licht); height: 18px; }
+.vertonung-zeitspanne {
+  font-family: var(--mono); font-size: 10.5px; color: var(--weich);
+  flex: 0 0 auto; font-variant-numeric: tabular-nums;
+}
+.vertonung-medien li[data-aus="ja"] .vertonung-datei,
+.vertonung-medien li[data-aus="ja"] .vertonung-zeitspanne { opacity: .5; }
+
+/* Die Bühne liegt über der Station, aber unter den Werkzeugfenstern, und
+ * fängt keine Klicks ab — sonst träfen die Klicks der Wiedergabe sie statt
+ * der Knöpfe darunter (Muster: .feedback-pins-layer). */
+.vertonung-buehne { position: fixed; inset: 0; pointer-events: none; z-index: 58; }
+.vertonung-zeiger {
+  position: fixed; top: 0; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+  border-radius: 50%; border: 2px solid var(--licht); background: rgba(255, 199, 61, .3);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); will-change: transform;
+}
+.vertonung-zeiger[data-klick="ja"] { background: var(--licht); box-shadow: 0 0 0 8px rgba(255, 199, 61, .25); }
+.vertonung-folie {
+  position: fixed; border-radius: 8px; box-shadow: 0 18px 50px rgba(0, 0, 0, .6);
+  border: 1px solid var(--kante); background: var(--studio);
+}
+.vertonung-folie[data-art="voll"] { top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 82vw; max-height: 82vh; }
+.vertonung-folie[data-art="ecke"] { right: 16px; bottom: 16px; max-width: 32vw; max-height: 32vh; }
+
+/* ==== Vertonung: Countdown & Auswahl ==== */
+.vertonung-wahl-overlay {
+  position: fixed; inset: 0; z-index: 85;
+  background: rgba(10, 8, 16, 0.78);
+  display: flex; align-items: center; justify-content: center;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.vertonung-countdown-overlay {
+  position: absolute; inset: 0; z-index: 10;
+  background: rgba(28, 21, 43, 0.95); border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 16px; pointer-events: auto;
+}
+.vertonung-wahl-dialog {
+  background: #231B33; border: 1px solid var(--kante); border-radius: 12px;
+  width: min(400px, 92vw); padding: 22px; color: var(--hell);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .6);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.vertonung-wahl-kopf {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--kante); padding-bottom: 10px;
+}
+.vertonung-wahl-kopf h3 {
+  font-family: var(--display); font-weight: 800; font-size: 20px; margin: 0; color: var(--hell);
+}
+.vertonung-wahl-knoepfe {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.vertonung-wahl-knoepfe .knopf {
+  padding: 11px 16px; font-size: 13.5px; text-align: left; justify-content: flex-start; line-height: 1.3;
+}
+.vertonung-wahl-fuss {
+  display: flex; justify-content: flex-end; margin-top: 4px;
+}
+.vertonung-countdown-kasten {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+.vertonung-countdown-zahl {
+  font-family: var(--display); font-weight: 900; font-size: 72px; line-height: 1;
+  color: var(--licht); text-shadow: 0 0 30px rgba(255, 199, 61, 0.6);
+  animation: vertonung-zoom 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes vertonung-zoom {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vertonung-countdown-zahl { animation: none; }
+}
+
+.vertonung-projekt-leiste {
+  display: flex; align-items: center; gap: 4px;
+  background: #1C152B; border: 1px solid var(--kante); border-radius: 6px;
+  padding: 4px 6px; margin: 4px 0 8px;
+}
+.vertonung-projekt-info {
+  display: flex; align-items: center; flex: 1; min-width: 0; gap: 4px;
+}
+.vertonung-projekt-name {
+  flex: 1; min-width: 0; background: transparent; border: none; border-bottom: 1px solid transparent;
+  padding: 2px 4px; color: var(--licht); font-family: var(--display); font-weight: 700; font-size: 14px;
+}
+.vertonung-projekt-name:focus {
+  border-bottom-color: var(--licht); outline: none; background: rgba(255, 199, 61, .06); border-radius: 3px;
+}
+.vertonung-projekt-zaehler {
+  font-family: var(--mono); font-size: 10px; color: var(--weich); flex-shrink: 0;
+}
+.vertonung-projekt-schritt {
+  padding: 2px 4px !important; font-size: 10px !important;
+}
+.vertonung-verschieben-intro {
+  margin: 0; font-size: 13px; color: var(--weich); line-height: 1.4;
+}

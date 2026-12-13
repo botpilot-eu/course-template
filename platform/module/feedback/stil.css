@@ -1,0 +1,100 @@
+/*
+ * Stile des Feedback-Fensters — frei schwebend, Ziehgriff = Kopfleiste,
+ * dazu die Pins auf den markierten Elementen.
+ *
+ * Stand bis zur Plattform-Extraktion in src/styles/platform.css der App.
+ * Das Modul hatte kein eigenes Stylesheet.
+ */
+
+/* ==== Feedback-Fenster — frei schwebend, Ziehgriff = Kopfleiste ==== */
+.feedback-fenster {
+  position: fixed; z-index: 60;
+  top: 12px; right: 12px; left: auto;
+  width: min(300px, calc(100vw - 24px));
+  background: #231B33; border: 1px solid var(--kante); border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+  color: var(--hell); padding: 0 12px 12px;
+}
+.feedback-griff {
+  cursor: grab; user-select: none; touch-action: none;
+  padding: 10px 4px 8px; margin: 0 -4px 8px;
+  border-bottom: 1px solid var(--kante);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.feedback-griff:active { cursor: grabbing; }
+.feedback-griff h3 {
+  font-family: var(--display); font-weight: 800; font-size: 18px;
+  margin: 0; color: var(--hell); min-width: 0;
+}
+.feedback-titel-gruppe { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.feedback-yaml-link {
+  background: transparent; border: none; color: var(--weich);
+  font-family: var(--mono); font-size: 11px; cursor: pointer; padding: 0;
+  text-decoration: underline; opacity: 0.75; transition: opacity .15s ease, color .15s ease;
+}
+.feedback-yaml-link:hover:not(:disabled) { opacity: 1; color: var(--licht); }
+.feedback-yaml-link:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: none; }
+.feedback-werkzeuge { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.feedback-sprachen { display: flex; gap: 1px; flex: 0 0 auto }
+.feedback-sprachen button {
+  border: none; background: transparent; color: var(--weich);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .04em;
+  padding: 2px 5px; cursor: pointer; opacity: .45;
+}
+.feedback-sprachen button:hover { opacity: .85; color: var(--hell) }
+.feedback-sprachen button[data-an="ja"] { opacity: 1; color: var(--hell) }
+.feedback-schliessen {
+  background: transparent; border: none; color: var(--weich);
+  font-size: 15px; cursor: pointer; padding: 2px 6px; border-radius: 4px;
+}
+.feedback-schliessen:hover { color: var(--licht); }
+.feedback-krume {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .04em;
+  color: var(--weich); margin: 0 0 6px; overflow-wrap: anywhere; line-height: 1.35;
+  max-height: 32px; overflow-y: auto; scrollbar-width: thin;
+}
+.feedback-zielzeile {
+  font-size: 12.5px; color: var(--weich); margin: 0 0 8px; line-height: 1.35;
+  max-height: 48px; overflow-y: auto; scrollbar-width: thin; overflow-wrap: anywhere;
+}
+.feedback-fenster textarea {
+  width: 100%; resize: vertical; min-height: 72px; max-height: 200px;
+  background: #2B223F; border: 1px solid var(--kante); border-radius: 6px;
+  color: var(--hell); padding: 8px 10px; font-family: var(--body); font-size: 13.5px;
+  line-height: 1.4;
+}
+.feedback-fenster textarea:focus { outline: 2px solid var(--licht); outline-offset: 1px; border-color: var(--licht); }
+.feedback-aktionen { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.feedback-nav { display: flex; gap: 2px; align-items: center; }
+.feedback-nav .knopf { padding: 4px 8px; font-size: 14px; line-height: 1; }
+.feedback-status { font-size: 12.5px; color: var(--gut); flex: 1; min-height: 1em; }
+.feedback-ziel {
+  outline: 2px solid var(--licht); outline-offset: 2px;
+}
+.feedback-pins-layer {
+  position: fixed; inset: 0; pointer-events: none; z-index: 55;
+}
+.feedback-pin {
+  position: fixed; pointer-events: auto;
+  border: 1px solid var(--licht); background: #2B223F; color: var(--hell);
+  border-radius: 50%; width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; line-height: 1; cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+  transition: transform .15s ease, background-color .15s ease;
+  padding: 0; margin: 0;
+}
+.feedback-pin:hover { transform: scale(1.15); border-color: var(--licht); }
+.feedback-pin.akzeptiert {
+  background: #1B4D2E; border-color: #3CB371; color: #4EFE84; font-weight: 700;
+}
+.feedback-pin.akzeptiert:hover { border-color: #4EFE84; }
+.feedback-akzeptieren-knopf {
+  padding: 4px 8px; font-size: 13px; line-height: 1; color: var(--weich);
+}
+.feedback-akzeptieren-knopf.aktiv {
+  background: #1B4D2E; color: #4EFE84; border-color: #3CB371; font-weight: 700;
+}
+.feedback-pin:focus-visible {
+  outline: 2px solid var(--licht); outline-offset: 2px;
+}

@@ -1,0 +1,5 @@
+node_modules/
+
+# module/spur/build/cli.mjs writes a transient esbuild scratch file next to
+# compile.ts (siehe dessen Kommentar: nur dort löst das externe js-yaml auf).
+module/spur/build/.spur-compile-*.mjs

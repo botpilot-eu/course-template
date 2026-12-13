@@ -1,0 +1,522 @@
+/*
+ * Stile des Plattformrahmens — Show, Kopfbereich, Reiterleiste,
+ * Auftragsband, Arbeitsbereich, Sortierbrett, Merksatz, Glossar, Fuß,
+ * Übersicht und der Einstellungsdialog. Buch, Hilfe und Tour stehen in
+ * hilfe.css (per @import unten) — herausgelöst, damit der SCORM-Overlay sie
+ * laden kann, ohne den Rest dieser Datei mitzunehmen.
+ *
+ * Jede Sektion trägt den Namen ihrer Komponente (siehe docs/design.md,
+ * Namensregister). Zustände werden über data-*-Attribute gestyled, nicht
+ * über Klassenwechsel.
+ *
+ * Was hier nicht steht: die Fachkomponenten der Serie A–F
+ * (modern/src/styles/fach.css), ihre Kästen (serie.css) und die Stile der
+ * Module (je ein stil.css neben dem Modul in platform/module/).
+ */
+
+@import './hilfe.css';
+
+/*
+ * Plattform-Stile der Übungsserie — 1:1 portiert aus den Standalone-Übungen.
+ * Jede Sektion trägt den Namen der Komponente (siehe docs/design.md, Namensregister).
+ * Zustände werden über data-*-Attribute gestyled, nicht über Klassenwechsel.
+ */
+
+* { box-sizing: border-box }
+html, body { margin: 0; padding: 0 }
+body {
+  background: radial-gradient(120% 80% at 50% -10%, var(--glanz) 0%, var(--studio) 55%);
+  color: var(--hell); font-family: var(--body); min-height: 100vh;
+  padding: 20px 14px 60px; -webkit-font-smoothing: antialiased;
+}
+
+/* ==== Show — der Rahmen um die ganze Übung ==== */
+.show {
+  max-width: 1160px; margin: 0 auto; background: var(--buehne);
+  border: 1px solid var(--kante); border-radius: 10px; overflow: hidden;
+  box-shadow: 0 34px 80px rgba(0, 0, 0, .6);
+}
+
+/* ==== Kopfbereich — Typzeile · Titel · Untertitel · rechts Wegwahl ====
+   Der Lichtkegel und die Typzeile tragen die Leitfarbe der Übung.
+   Spalten: Erklärungstext drei Viertel, Buttons rechts ein Viertel. */
+.kopf {
+  position: relative;
+  padding: 16px 28px 14px; display: grid;
+  grid-template-columns: 3fr minmax(240px, 1fr);
+  gap: 14px 24px; align-items: end;
+  border-bottom: 1px solid var(--kante);
+  background: radial-gradient(90% 160% at 22% -30%, color-mix(in srgb, var(--leit) 21%, transparent), transparent 60%);
+}
+/* Die Titelspalte darf schrumpfen (Zeilenumbruch in Titel/Untertitel). */
+.kopf-titel { min-width: 0 }
+.typ {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px;
+  color: var(--leit); margin-bottom: 4px;
+}
+.typ-text {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.typ-nav { display: flex; gap: 6px; flex: 0 0 auto }
+.typ-nav a,
+.typ-nav button {
+  /* Die ganze Kachel ist das Ziel — nicht nur die Pfeil-Glyphe
+     (WebKit trifft sonst oft nur die Tinte). Hover ändert weder Maß
+     noch Rand, sonst flackert die Kante über dem Lichtkegel. */
+  position: relative; display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; width: 26px; height: 24px; flex: 0 0 auto;
+  margin: 0; padding: 0; font: inherit;
+  border: 1px solid var(--kante); border-radius: 4px;
+  color: var(--leit); text-decoration: none; font-size: 14px; line-height: 1;
+  background: transparent; cursor: pointer; user-select: none;
+}
+.typ-nav a > span,
+.typ-nav button > span { pointer-events: none; display: block; line-height: 1 }
+.typ-nav a::after,
+.typ-nav button::after { content: ""; position: absolute; inset: 0; border-radius: inherit }
+.typ-nav a:hover,
+.typ-nav button:not(:disabled):hover { background: var(--hover-schleier) }
+.typ-nav a:focus-visible,
+.typ-nav button:focus-visible { outline: 3px solid var(--licht); outline-offset: 2px }
+.typ-nav button:disabled { opacity: .35; cursor: not-allowed }
+h1 {
+  font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 74px);
+  line-height: .86; margin: 0; letter-spacing: -.015em;
+}
+.kopf h1 {
+  font-size: clamp(28px, 4.6vw, 46px);
+  line-height: .9;
+}
+.unter { color: var(--weich); margin: 6px 0 0; line-height: 1.45; font-size: 15px }
+.unter strong { color: var(--hell); font-weight: 700 }
+.kurs-zurueck {
+  display: inline-block; margin: 0 0 10px; font-family: var(--mono); font-size: 11px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--weich); text-decoration: none;
+}
+.kopf .kurs-zurueck { margin: 0; flex: 0 0 auto }
+.kurs-zurueck:hover { color: var(--licht) }
+
+/* ==== Knopf — die gelben und grauen Hebel ==== */
+button { font-family: var(--body); cursor: pointer }
+.knopf {
+  border: 1px solid var(--kante); background: var(--karte2); color: var(--hell);
+  border-radius: 6px; padding: 10px 15px; font-size: 13px; font-weight: 500;
+}
+.knopf:hover { background: var(--knopf-hover-bg); border-color: var(--rand-hell) }
+.knopf:active { transform: translateY(1px) }
+.knopf:disabled { opacity: .35; cursor: not-allowed; transform: none }
+.knopf.stark { background: var(--licht); border-color: var(--licht-rand); color: var(--auf-licht); font-weight: 700 }
+.knopf.stark:hover { background: var(--licht2) }
+.knopf.gross { padding: 14px 26px; font-size: 16px; font-weight: 700 }
+.knopf.leise { background: transparent; color: var(--weich) }
+:focus-visible { outline: 3px solid var(--licht); outline-offset: 2px }
+
+/* ==== Hebel — das eine gelbe Bedienelement, das der Auftrag meint ==== */
+.hebel { border: 1px solid var(--licht) !important; background: var(--licht) !important; color: var(--auf-licht) !important; font-weight: 700 !important }
+.hebel:hover { background: var(--licht-hover) !important }
+.hebelrahmen { outline: 2px solid var(--licht); outline-offset: 4px; border-radius: 8px }
+.hebelregler::-webkit-slider-thumb { background: var(--licht) !important; border-color: var(--licht-rand) !important }
+.hebelregler::-moz-range-thumb { background: var(--licht) !important; border-color: var(--licht-rand) !important }
+.schalter.hebels { border: 1px solid var(--licht); border-radius: 8px; padding: 8px 12px; background: color-mix(in srgb, var(--licht) 8%, transparent) }
+.schalter.hebels input:checked + .kippe { background: var(--licht) }
+
+/* ==== Reiterleiste — Stationen mit Nummer, Häkchen, Schloss ====
+   Reihen gruppieren Stationen nach Kapitel; Übungen ohne Kapitel bekommen
+   genau eine namenlose Reihe (Markup dann unverändert zur Vorgängerversion). */
+.reiterwerk { display: flex; flex-direction: column }
+.kapitelreihe { display: flex; align-items: stretch }
+.kapitelreihe .reiter { flex: 1 1 auto; min-width: 0 }
+
+/* Die Kapitelmarke steht neben, nicht in .reiter — der spur-Selektor
+   ".reiter [data-spur-nr]" trifft nur Stationen (siehe spur.yaml). */
+.kapitelmarke {
+  flex: 0 0 168px; display: flex; align-items: center; gap: 8px; text-align: left;
+  border: none; border-right: 1px solid var(--kante); border-bottom: 1px solid var(--kante);
+  background: var(--flaeche-1); color: var(--hell); font-family: var(--display); font-weight: 700;
+  font-size: 14px; line-height: 1.15; padding: 13px 14px;
+  text-decoration: none; cursor: pointer; box-sizing: border-box;
+}
+.kapitelmarke .zi { font-family: var(--mono); font-size: 15px; color: var(--leit); flex: 0 0 auto }
+.kapitelmarke[data-an="ja"] { background: var(--buehne); box-shadow: inset 0 3px 0 var(--leit) }
+.kapitelmarke:hover { background: var(--flaeche-1-hover) }
+
+.reiter { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--kante); background: var(--flaeche-2) }
+.reiter > :is(button, a) {
+  flex: 1 0 auto; border: none; border-right: 1px solid var(--kante);
+  border-bottom: 1px solid var(--kante); margin-bottom: -1px; background: transparent;
+  color: var(--weich); padding: 13px 16px; font-size: 12.5px; font-weight: 500;
+  white-space: nowrap; display: flex; gap: 8px; align-items: center;
+  text-decoration: none; box-sizing: border-box;
+}
+.reiter > :is(button, a):last-child { border-right: none }
+.reiter > :is(button, a)[data-an="ja"] {
+  background: var(--buehne); color: var(--hell); font-weight: 700;
+  box-shadow: inset 0 3px 0 var(--leit);
+}
+.reiter > :is(button, a):disabled { opacity: .35; cursor: not-allowed }
+.reiter > :is(button, a)[data-blass="ja"] { opacity: .45 }
+.reiter > :is(button, a)[data-blass="ja"]:hover { opacity: .85 }
+.reiter > :is(button, a)[data-an="ja"][data-blass="ja"] { opacity: 1 }
+/* Anhang: eine kapitellose Station hinter einem Kapitel (z. B. Freies Labor
+   nach Kapitel II) — ein Trennstrich sagt "gehört zu keinem Kapitel". */
+.reiter > :is(button, a)[data-anhang="ja"] { border-left: 2px solid var(--kante); padding-left: 22px }
+.reiter .zi { font-family: var(--mono); font-size: 11px; color: var(--leit); opacity: .8 }
+/* Schmal: waagerecht scrollen statt sieben Felder übereinanderstapeln —
+   sonst füllt allein die Stationenleiste den ersten Bildschirm. */
+@media (max-width: 700px) {
+  .kapitelreihe { flex-direction: column }
+  .kapitelmarke { flex: 0 0 auto; width: 100%; border-right: none }
+  .reiter { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin }
+  .reiter > :is(button, a) { flex: 0 0 auto }
+}
+
+/* ==== Kapitelseite — reiner Erzähltext, keine Bedienelemente ====
+   Liegt im Fluss der dunklen Bühne (anders als das helle Buch-Overlay);
+   Sprunglinks im Text sind normale <a href="#/B/3">-Verweise. */
+.kapitelseite { padding: 8px 28px 46px }
+.kapitelseite-text { max-width: 68ch; margin: 18px auto 0; line-height: 1.68; font-size: 16.5px }
+.kapitelseite-text h2 {
+  font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.02; margin: 0 0 14px; letter-spacing: -.01em;
+}
+.kapitelseite-text h3 { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 30px 0 8px }
+.kapitelseite-text p { margin: 0 0 15px; color: var(--hell) }
+.kapitelseite-text a { color: var(--leit) }
+.kapitelseite-text a:hover { text-decoration: none }
+.kapitelseite-text strong { font-weight: 700 }
+
+/* ==== Wegwahl — Gründlich / Schnellweg ==== */
+.wegwahl { display: flex; border: 1px solid var(--kante); border-radius: 7px; overflow: hidden; margin-top: 12px }
+.wegwahl button { flex: 1; border: none; background: transparent; color: var(--weich); padding: 9px 8px; font-size: 12.5px; font-weight: 500 }
+.wegwahl button[data-an="ja"] { background: var(--licht); color: var(--auf-licht); font-weight: 700 }
+.wegtext { margin: 7px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--weich); text-align: right }
+
+/* ==== Auftragsband — Überschrift, Erklärabsatz, Auftragskasten mit Häkchen ==== */
+.band {
+  padding: 18px 28px; border-bottom: 1px solid var(--kante); background: var(--flaeche-5);
+  display: flex; flex-wrap: wrap; gap: 22px; justify-content: space-between; align-items: flex-start;
+}
+.band h2 {
+  font-family: var(--display); font-weight: 800; font-size: clamp(24px, 3.4vw, 34px);
+  line-height: 1; margin: 0 0 7px; letter-spacing: -.01em;
+}
+.band p { margin: 0; color: var(--weich); line-height: 1.5; font-size: 15.5px; max-width: 62ch }
+.band .li { flex: 1 1 420px }
+.auftrag {
+  background: var(--flaeche-3); border: 1px solid var(--kante); border-radius: 8px;
+  padding: 13px 15px; min-width: 250px; flex: 0 1 320px;
+}
+.auftrag .at {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--leit); margin-bottom: 9px;
+}
+.liste { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.4 }
+.liste li { display: flex; gap: 9px; align-items: flex-start; padding: 6px 0 }
+/* Self-checkable item: the li's flex children (.haken, .txt) sit inside a
+ * <button> for keyboard/AT reachability; display: contents keeps them
+ * direct flex items of the li, so the layout above is unaffected. */
+.liste li button.selbst-knopf {
+  display: contents; cursor: pointer; background: none; border: none; padding: 0;
+  margin: 0; font: inherit; color: inherit; text-align: left;
+}
+.haken {
+  font-family: var(--mono); font-size: 11px; width: 18px; height: 18px; flex: 0 0 auto;
+  border-radius: 4px; border: 1px solid var(--kante); background: var(--karte);
+  display: flex; align-items: center; justify-content: center; color: transparent;
+}
+.liste li[data-ok="ja"] .haken { background: var(--gut); border-color: var(--gut); color: var(--auf-gut) }
+.liste li[data-ok="ja"] .txt { color: var(--weich); text-decoration: line-through; text-decoration-color: var(--linie-durch) }
+
+/* ==== Arbeitsbereich — zweispaltig: links Anschauung, rechts Ergebnis ==== */
+.werk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .85fr) }
+@media (max-width: 900px) { .werk { grid-template-columns: 1fr } }
+.sp { padding: 24px 26px }
+.sp + .sp { border-left: 1px solid var(--kante) }
+@media (max-width: 900px) { .sp + .sp { border-left: none; border-top: 1px solid var(--kante) } }
+
+/* ==== Beispielpaar — vage (✗) gegen genau (✓) ==== */
+.bsp { margin-top: 12px; display: flex; flex-direction: column; gap: 7px }
+.bz { display: flex; gap: 10px; align-items: flex-start; border-radius: 7px; padding: 9px 12px; font-size: 15px; line-height: 1.4 }
+.bz .bi { font-family: var(--mono); font-weight: 600; flex: 0 0 auto; font-size: 14px }
+.bz[data-g="nein"] { background: color-mix(in srgb, var(--warn) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); color: var(--weich) }
+.bz[data-g="nein"] .bi { color: var(--warn) }
+.bz[data-g="ja"] { background: color-mix(in srgb, var(--gut) 12%, transparent); border: 1px solid color-mix(in srgb, var(--gut) 50%, transparent); color: var(--hell) }
+.bz[data-g="ja"] .bi { color: var(--gut) }
+
+/* ==== Abzweig — Einladung zu einem optionalen Umweg ==== */
+.abzweig { margin-top: 14px; border: 1px dashed var(--kante); border-radius: 9px; padding: 13px 15px; font-size: 14px; line-height: 1.5; color: var(--weich) }
+.abzweig b { display: block; color: var(--licht); font-size: 14.5px; margin-bottom: 5px }
+.abzweig p { margin: 0 }
+
+/* ==== Warnkasten / Gutkasten / Hinweiskasten ====
+   Rot und Grün werten (falsch/richtig). Wo eine Beobachtung neutral bleiben
+   soll — etwa Halluzination gegen Kreativität, „gleicher Mechanismus, andere
+   Bewertung" — trägt sie den grauen .hinweis. */
+.hinweis { background: var(--flaeche-4); border: 1px solid var(--kante); border-radius: 8px; padding: 12px 15px; margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: var(--weich) }
+.hinweis strong, .hinweis b { color: var(--hell) }
+
+/* ==== Kippschalter — z. B. das Ehrlichkeits-Training ==== */
+.schalter, .einstellungen-schalter { display: inline-flex; align-items: center; gap: 11px; font-size: 13.5px; color: var(--weich); cursor: pointer; user-select: none }
+.kippe { width: 44px; height: 24px; border-radius: 12px; background: var(--kippe-aus); position: relative; flex: 0 0 auto }
+.kippe::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--hell); transition: left .16s ease }
+.schalter input:checked + .kippe, .einstellungen-schalter input:checked + .kippe { background: var(--gut) }
+.schalter input:checked + .kippe::after, .einstellungen-schalter input:checked + .kippe::after { left: 23px }
+.schalter input, .einstellungen-schalter input { position: absolute; opacity: 0; width: 0; height: 0 }
+
+/* ==== Sortierbrett — Karten in Fächer sortieren ==== */
+.brett { padding: 24px 26px }
+/* Spaltenzahl folgt der Zahl der Fächer (--faecher, gesetzt von Sortierbrett.tsx) */
+.faecher { display: grid; grid-template-columns: repeat(var(--faecher, 3), 1fr); gap: 12px; margin-bottom: 18px }
+@media (max-width: 900px) { .faecher { grid-template-columns: repeat(2, 1fr) } }
+@media (max-width: 560px) { .faecher { grid-template-columns: 1fr } }
+.fach { border: 1px solid var(--kante); border-radius: 9px; padding: 13px 15px; background: var(--karte) }
+.fach h4 { font-family: var(--display); font-weight: 800; font-size: 21px; margin: 0 0 5px }
+.fach p { margin: 0; font-size: 13.5px; color: var(--weich); line-height: 1.45 }
+.fach[data-a="grund"] { border-color: var(--grund) } .fach[data-a="grund"] h4 { color: var(--grund) }
+.fach[data-a="umgang"] { border-color: var(--umgang) } .fach[data-a="umgang"] h4 { color: var(--umgang) }
+.fach[data-a="besser"] { border-color: var(--besser) } .fach[data-a="besser"] h4 { color: var(--besser) }
+.fach[data-a="gestalt"] { border-color: var(--gestalt) } .fach[data-a="gestalt"] h4 { color: var(--gestalt) }
+.karten { display: flex; flex-direction: column; gap: 11px }
+.karte { background: var(--karte); border: 1px solid var(--kante); border-radius: 9px; padding: 14px 16px }
+.karte[data-ok="ja"] { border-color: var(--gut) }
+.karte[data-ok="nein"] { border-color: var(--warn) }
+.kt { font-size: 16px; line-height: 1.45; margin-bottom: 11px }
+.kwahl { display: flex; flex-wrap: wrap; gap: 7px }
+.kwahl button { border: 1px solid var(--kante); background: var(--flaeche-4); color: var(--weich); border-radius: 20px; padding: 6px 13px; font-size: 12.5px }
+.kwahl button:hover { border-color: var(--rand-hell); color: var(--hell) }
+.rueck { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--kante); font-size: 14.5px; line-height: 1.55; color: var(--weich) }
+.tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 7px }
+.tag[data-a="grund"] { background: color-mix(in srgb, var(--grund) 20%, transparent); color: var(--grund) }
+.tag[data-a="umgang"] { background: color-mix(in srgb, var(--umgang) 20%, transparent); color: var(--umgang) }
+.tag[data-a="besser"] { background: color-mix(in srgb, var(--besser) 20%, transparent); color: var(--besser) }
+.tag[data-a="gestalt"] { background: color-mix(in srgb, var(--gestalt) 20%, transparent); color: var(--gestalt) }
+.punkte { font-family: var(--mono); font-size: 13px; color: var(--weich); margin-top: 18px }
+.rundezaehler { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--leit); margin: 0 0 12px }
+.zwischenstand {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  background: var(--karte); border: 1px solid var(--leit); border-radius: 9px;
+  padding: 14px 16px; margin-top: 16px;
+}
+.zwischenstand p { margin: 0; font-size: 15.5px; line-height: 1.45 }
+
+/* ==== Bild und Ton — bild:/ton:-Bausteine (inhalt/schema.ts) ==== */
+/* max-width statt width:100% — die meisten bild:-Belege sind kleine
+ * Begleitsymbole (Rise-Icons, oft 270×270), keine Hero-Bilder. Ein Bild,
+ * das die Spalte füllen soll, macht das über seine eigene Breite. */
+.bild { margin: 0 0 18px }
+.bild img { display: block; max-width: min(100%, 220px); height: auto; border: 1px solid var(--kante); border-radius: 8px }
+.bild figcaption {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--weich); margin-top: 8px;
+}
+/* Eine Ton-Stelle im Text — nur noch ein Icon, gespielt wird in der einen
+ * TonLeiste der Station (rahmen/TonLeiste.tsx). data-an="ja": das ist der
+ * gerade gewählte/gespielte Eintrag. */
+.ton-stelle { display: inline-flex; align-items: center; gap: 8px; margin: 4px 10px 4px 0 }
+.ton-icon {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--kante); background: var(--karte2); color: var(--weich);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.ton-icon:hover { border-color: var(--leit); color: var(--leit) }
+.ton-stelle[data-an="ja"] .ton-icon { border-color: var(--leit); background: var(--leit); color: var(--auf-licht) }
+.ton-stelle-titel { font-size: 14px; color: var(--hell) }
+.ton-stelle-dauer { font-family: var(--mono); font-size: 12px; color: var(--weich) }
+
+/* Die eine Player-Leiste am Kopf des Arbeitsbereichs (Werk.tsx). */
+.ton-leiste {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: var(--flaeche-4); border: 1px solid var(--kante); border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 18px;
+}
+.ton-leiste-knopf {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--licht); background: var(--licht); color: var(--auf-licht);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.ton-leiste-knopf:hover { background: var(--licht-hover) }
+.ton-leiste-info { flex: 1 1 220px; min-width: 0 }
+.ton-leiste-titel { margin: 0 0 5px; font-size: 14px; font-weight: 600; color: var(--hell); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ton-leiste-balken { height: 4px; border-radius: 2px; background: var(--kante); overflow: hidden }
+.ton-leiste-balken-fuellung { height: 100%; background: var(--leit) }
+.ton-leiste-zeit { flex: 0 0 auto; font-family: var(--mono); font-size: 12px; color: var(--weich); margin: 0 }
+.ton-leiste-alles { flex: 0 0 auto; display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--weich); cursor: pointer; user-select: none }
+
+/* ==== Merksatz — „Der Kern der Sache" und die Kategorien-Merksätze ==== */
+.merk { background: linear-gradient(135deg, var(--merk-glanz), var(--flaeche-5)); border: 1px solid var(--licht); border-radius: 8px; padding: 16px 19px; margin-top: 18px }
+.merk .mt { font-family: var(--mono); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--licht); margin-bottom: 7px }
+.merk p { margin: 0; font-size: 16px; line-height: 1.5 }
+.merk[data-art="kern"] {
+  border-color: var(--leit);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--leit) 16%, var(--buehne)), var(--flaeche-5));
+}
+.merk[data-art="kern"] .mt { color: var(--leit) }
+.merk[data-art="grund"]   { border-color: var(--grund) }   .merk[data-art="grund"] .mt   { color: var(--grund) }
+.merk[data-art="umgang"]  { border-color: var(--umgang) }  .merk[data-art="umgang"] .mt  { color: var(--umgang) }
+.merk[data-art="besser"]  { border-color: var(--besser) }  .merk[data-art="besser"] .mt  { color: var(--besser) }
+.merk[data-art="gestalt"] { border-color: var(--gestalt) } .merk[data-art="gestalt"] .mt { color: var(--gestalt) }
+
+/* ==== Rechte Kopfspalte — Einstellungen und Wegwahl ==== */
+.direkt {
+  display: flex; flex-direction: column; gap: 8px; align-items: stretch;
+  min-width: 0;
+}
+.direkt-oben { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.direkt .reihe { display: flex; align-items: center; gap: 6px; }
+.direkt .reihe .em { margin-right: 4px }
+.direkt .reihe .knopf {
+  width: auto; max-width: max-content; white-space: nowrap;
+  padding: 5px 11px; font-size: 12.5px; text-align: left;
+}
+.direkt .wegwahl { width: 100%; margin-top: 0 }
+@media (max-width: 700px) {
+  .kopf { padding: 14px 48px 12px 16px; grid-template-columns: 1fr }
+  .direkt { align-items: stretch }
+  .direkt .reihe { justify-content: flex-start }
+  .wegtext { text-align: left }
+  .kopf-werkzeuge { top: 10px; right: 12px }
+}
+
+/* Buch-Overlay, Hilfe-Overlay und Tour stehen jetzt in hilfe.css (siehe
+ * @import oben) — herausgelöst, damit der SCORM-Overlay sie ohne den Rest
+ * dieser Datei laden kann. */
+
+/* ==== Fußbereich — Hinweiszeile, Knöpfe, Lizenz ====
+   Spalten wie der Kopf: Hinweis drei Viertel, Knöpfe rechts ein Viertel. */
+.fuss {
+  max-width: 1160px; margin: 14px auto 0; display: grid;
+  grid-template-columns: 3fr 1fr; gap: 14px 24px; align-items: start;
+}
+.fuss .hin { font-size: 13.5px; color: var(--weich); line-height: 1.45; margin: 0; min-width: 0 }
+.fuss-aktionen { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 0 }
+.fuss-aktionen .knopf { max-width: 100%; white-space: normal; text-align: center }
+@media (max-width: 700px) {
+  .fuss { grid-template-columns: 1fr }
+  .fuss-aktionen { flex-direction: row; flex-wrap: wrap }
+}
+.copy { max-width: 1160px; margin: 10px auto 18px; text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; line-height: 1.6; color: var(--weich) }
+.copy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; opacity: .9 }
+.copy a:hover { opacity: 1; color: var(--licht) }
+
+/* ==== Geplant-Hinweis — Platzhalter für noch nicht portierte Stationen ==== */
+.geplant-hinweis { padding: 40px 28px; color: var(--weich); font-size: 15px; line-height: 1.5 }
+
+/* ==== Übersicht — die Landing-Seite mit der Kette A–F ==== */
+.uebersicht { max-width: 820px; margin: 0 auto }
+.uebersicht .marke { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gestalt); margin: 16px 0 8px }
+.uebersicht h1 { font-size: clamp(34px, 6vw, 52px); line-height: .92; margin: 0 0 12px; letter-spacing: -.02em }
+.uebersicht .lead { color: var(--weich); font-size: 16.5px; line-height: 1.55; margin: 0 0 28px }
+.kette { list-style: none; margin: 0; padding: 0 }
+.kette li { margin: 0 0 10px }
+.kette a {
+  display: grid; grid-template-columns: 3.2em 1fr; gap: 6px 14px; text-decoration: none;
+  color: inherit; background: var(--buehne); border: 1px solid var(--kante);
+  border-radius: 12px; padding: 16px 18px; transition: border-color .15s;
+}
+.kette a:hover { border-color: var(--gestalt) }
+.kette .nr { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--licht); grid-row: 1 / 3 }
+.kette .t { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1.05 }
+.kette .q { grid-column: 2; color: var(--weich); font-size: 14.5px; line-height: 1.4; margin: 0 }
+.kette .teil { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--gestalt); margin-top: 4px; display: block }
+
+/* ==== Kopf-Werkzeuge (Chat- & Einstellungs-Knopf, oben rechts im Kopf über Direkteinstieg) & Einstellungsdialog ==== */
+.kopf-werkzeuge {
+  position: absolute; top: 12px; right: 16px; z-index: 5;
+  display: flex; gap: 6px;
+}
+.einstellungen-knopf, .chat-knopf, .feedback-knopf, .hilfe-knopf, .vertonung-knopf, .datenspende-knopf {
+  background: transparent; border: 1px solid var(--kante); border-radius: 5px;
+  color: var(--weich); padding: 4px 6px; display: inline-flex; align-items: center; justify-content: center;
+  transition: color .2s ease, border-color .2s ease, transform .3s ease;
+}
+.einstellungen-knopf:hover { color: var(--licht); border-color: var(--licht); transform: rotate(45deg); }
+.chat-knopf:hover, .feedback-knopf:hover, .hilfe-knopf:hover, .vertonung-knopf:hover, .datenspende-knopf:hover { color: var(--licht); border-color: var(--licht); }
+
+.einstellungen-overlay {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(10, 8, 16, 0.82); z-index: 70;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.einstellungen-dialog {
+  background: var(--fenster); border: 1px solid var(--kante); border-radius: 12px;
+  width: min(500px, 94vw); padding: 24px; color: var(--hell);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+  max-height: 86vh; overflow-y: auto;
+}
+.einstellungen-kopf {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px; border-bottom: 1px solid var(--kante); padding-bottom: 12px;
+}
+.einstellungen-kopf h3 {
+  font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0; color: var(--hell);
+}
+.einstellungen-schliessen {
+  background: transparent; border: none; color: var(--weich); font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px;
+}
+.einstellungen-schliessen:hover { color: var(--licht); }
+.einstellungen-intro { font-size: 14.5px; color: var(--weich); margin: 0 0 16px; }
+.einstellungen-sprachen, .einstellungen-thema { margin: 0 0 20px; }
+.einstellungen-sprachen h4, .einstellungen-thema h4, .einstellungen-abschnitt h4 {
+  font-family: var(--display); font-weight: 800; font-size: 16px; margin: 0 0 6px; color: var(--hell);
+}
+.sprachwahl { display: flex; border: 1px solid var(--kante); border-radius: 7px; overflow: hidden; margin: 0 0 4px }
+.sprachwahl button { flex: 1; border: none; background: transparent; color: var(--weich); padding: 10px 8px; font-size: 12.5px; font-weight: 500 }
+.sprachwahl button.aktiv { background: var(--licht); color: var(--auf-licht); font-weight: 700 }
+.sprachwahl button:hover:not(.aktiv) { background: var(--hover-schleier); color: var(--hell) }
+.palette-liste { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.palette-karte {
+  background: var(--feld); border: 1px solid var(--kante); border-radius: 8px;
+  padding: 14px 16px; text-align: left; cursor: pointer; color: var(--weich);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.palette-karte:hover { border-color: var(--rand-hell); color: var(--hell); }
+.palette-karte.aktiv { border-color: var(--licht); background: var(--feld-aktiv); color: var(--hell); }
+.palette-kopf { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; color: var(--hell); margin-bottom: 4px; }
+.palette-radio { color: var(--licht); font-size: 16px; }
+.palette-desc { font-size: 13px; line-height: 1.4; color: var(--weich); margin: 0 0 10px; }
+.palette-swatches { display: flex; gap: 6px; }
+.palette-swatch { width: 24px; height: 16px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .3); }
+.einstellungen-fuss { display: flex; justify-content: flex-end; }
+
+.einstellungen-abschnitt { margin: 4px 0 20px; padding-top: 4px; }
+.einstellungen-sprachen + .einstellungen-thema,
+.einstellungen-sprachen + .einstellungen-abschnitt,
+.einstellungen-thema + .einstellungen-abschnitt,
+.einstellungen-abschnitt + .einstellungen-abschnitt {
+  border-top: 1px solid var(--kante); padding-top: 16px;
+}
+.einstellungen-abschnitt .einstellungen-schalter { margin-bottom: 14px; }
+/* Slug-, Sitzungs- und Verfolgungsklassen stehen jetzt in
+ * module/spur/stil.css — das Datenspende-Fenster ersetzt den Abschnitt,
+ * der hier einmal fest verdrahtet war. */
+
+/* Tour-Stile stehen jetzt in hilfe.css (siehe oben). */
+
+/* ==== Glossar — Dreieck-Marke an fett/kursiv gesetzten Begriffen ==== */
+.glossar-huelle { display: inline; position: relative }
+.glossar-marke {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin: 0 0 0 .12em; padding: 0; border: none; background: transparent;
+  color: var(--weich); cursor: pointer; vertical-align: super;
+  line-height: 1; width: .7em; height: .85em;
+}
+.glossar-marke:hover, .glossar-marke:focus-visible { color: var(--licht) }
+.glossar-marke:focus-visible { outline: 1px solid var(--licht); outline-offset: 1px }
+.glossar-dreieck {
+  display: block; width: 0; height: 0;
+  border-left: 3.5px solid transparent; border-right: 3.5px solid transparent;
+  border-top: 5px solid currentColor;
+}
+.glossar-tip {
+  position: fixed; z-index: 70; width: min(280px, 70vw);
+  padding: 9px 11px; border-radius: 6px; border: 1px solid var(--kante);
+  background: var(--schwebe); color: var(--schwebe-text); font-size: 12.5px; line-height: 1.45;
+  font-family: var(--body); font-weight: 400; text-align: left;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+}
+.glossar-tip p { margin: 0 }
+.glossar-tip p + p { margin-top: 6px }
+.glossar-tip strong, .glossar-tip b { color: var(--schwebe-text-stark); font-weight: 600 }

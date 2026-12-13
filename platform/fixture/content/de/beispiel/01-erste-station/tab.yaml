@@ -1,0 +1,17 @@
+name: Die erste Station
+band:
+  ueberschrift: Die erste Station
+  einleitung: einleitung.md
+auftraege:
+  - { text: Bewege den Regler., signal: geregelt }
+  - { text: Hake selbst ab, wenn du fertig bist., selbst: ja }
+werk:
+  links:
+    - custom: probe/regler
+      params: { start: 3 }
+  rechts:
+    - md: Rechts steht das Ergebnis. Die **Temperatur** trägt eine Glossar-Marke.
+    - merk: { art: kern, text: Der Kern der Sache steht hier. }
+      wenn: erledigt
+    - weiter: Weiter zur zweiten Station
+      wenn: erledigt
